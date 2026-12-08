@@ -2352,6 +2352,11 @@
                 <span>대상 전환</span>
                 <kbd class="ui-kbd">Tab</kbd>
               </span>
+              <span class="shortcut-dot">·</span>
+              <span class="shortcut-item">
+                <span>미리보기</span>
+                <kbd class="ui-kbd">Space</kbd>
+              </span>
             </div>
 
             <div class="header-icon-actions">
@@ -2947,7 +2952,7 @@ SMILE ^^@</textarea>
               </div>
 
               <!-- 가이드/고스트 표시 토글 -->
-              <button id="toggleGuidesBtn" type="button" class="zoom-btn active" title="조작 박스와 클리핑 바깥 반투명 이미지 가이드를 표시합니다 (저장 이미지에는 포함되지 않음)">
+              <button id="toggleGuidesBtn" type="button" class="zoom-btn active" title="조작 박스와 반투명 이미지 가이드를 표시합니다 (Space를 누르고 있는 동안 미리보기 전환)">
                 <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
                   <circle cx="12" cy="12" r="3" />
@@ -4513,9 +4518,15 @@ SMILE ^^@</textarea>
           outCtx.restore();
         }
 
+        var isSpacePressed = false;
+
+        function isEffectiveGuidesVisible() {
+          return isSpacePressed ? !state.showGuides : state.showGuides;
+        }
+
         function renderGhostOverlayCanvas() {
           var hasImg = state.fillMode === 'image' && Boolean(state.clipImage);
-          if (!hasImg || !state.showGuides) {
+          if (!hasImg || !isEffectiveGuidesVisible()) {
             el.ghostImageWrap.classList.add('hidden');
             return;
           }
@@ -5245,7 +5256,7 @@ SMILE ^^@</textarea>
             tBtns[tb].classList.toggle('active-text', m === 'text' && state.activeTarget === 'text');
             tBtns[tb].classList.toggle('active-image', m === 'image' && state.activeTarget === 'image');
           }
-          el.toggleGuidesBtn.classList.toggle('active', state.showGuides);
+          el.toggleGuidesBtn.classList.toggle('active', isEffectiveGuidesVisible());
 
           if (state.fillMode === 'image' && state.clipImage) {
             el.footerHintText.textContent =
@@ -5297,8 +5308,8 @@ SMILE ^^@</textarea>
           el.previewCanvas.style.height = cssH + 'px';
           el.previewCanvas.style.imageRendering = displayScale > 1.25 ? 'pixelated' : 'auto';
 
-          // 가이드 비활성화 시 모든 오버레이 숨김
-          if (!state.showGuides) {
+          // 가이드 비활성화(또는 Space 홀드 미리보기 전환) 시 모든 오버레이 숨김
+          if (!isEffectiveGuidesVisible()) {
             el.ghostImageWrap.classList.add('hidden');
             el.imageTransformBox.classList.add('hidden');
             el.textTransformBox.classList.add('hidden');
@@ -5691,8 +5702,6 @@ SMILE ^^@</textarea>
             cy <= state.imgY + state.imgH + 6
           );
         }
-
-        var isSpacePressed = false;
 
         function isViewportScrollbarClick(e) {
           if (e.target !== el.previewViewport) return false;
@@ -7193,17 +7202,35 @@ SMILE ^^@</textarea>
           return false;
         }
 
-        // 키보드 단축키: Ctrl+Z(실행취소), Ctrl+Y/Ctrl+Shift+Z(다시실행), Ctrl+S(저장), Ctrl+C(복사), Delete(이미지 비우기), Tab(대상 전환), 방향키(미세 이동), Esc(가이드 토글)
+        function setSpacePreviewHold(held) {
+          if (isSpacePressed === held) return;
+          isSpacePressed = held;
+          if (state.clipImage) {
+            renderGhostOverlayCanvas();
+          }
+          syncControlsUI();
+          syncPreviewLayoutAndOverlays();
+        }
+
+        // 키보드 단축키: Space(누른 동안 미리보기 전환), Ctrl+Z(실행취소), Ctrl+Y/Ctrl+Shift+Z(다시실행), Ctrl+S(저장), Ctrl+C(복사), Delete(이미지 비우기), Tab(대상 전환), 방향키(미세 이동), Esc(가이드 토글)
         window.addEventListener('keydown', function (e) {
           if (e.isComposing) return;
           if (!el.navConfirmModal.classList.contains('hidden')) return;
 
-          if (e.code === 'Space' && !isTextEditableElement(e.target)) {
-            isSpacePressed = true;
-          }
-
           var activeEl = document.activeElement;
           var inInput = isTextEditableElement(activeEl) || isTextEditableElement(e.target);
+
+          if (
+            (e.code === 'Space' || e.key === ' ') &&
+            !inInput &&
+            !e.ctrlKey &&
+            !e.metaKey &&
+            !e.altKey
+          ) {
+            e.preventDefault();
+            setSpacePreviewHold(true);
+            return;
+          }
 
           if ((e.ctrlKey || e.metaKey) && !e.altKey) {
             var keyLower = (e.key || '').toLowerCase();
@@ -7310,10 +7337,20 @@ SMILE ^^@</textarea>
         });
 
         window.addEventListener('keyup', function (e) {
-          if (e.code === 'Space') isSpacePressed = false;
+          if (e.code === 'Space' || e.key === ' ') {
+            if (isSpacePressed) {
+              e.preventDefault();
+              setSpacePreviewHold(false);
+            }
+          }
         });
         window.addEventListener('blur', function () {
-          isSpacePressed = false;
+          setSpacePreviewHold(false);
+        });
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            setSpacePreviewHold(false);
+          }
         });
 
         // ==================== 커스텀 플로팅 툴팁 ====================
