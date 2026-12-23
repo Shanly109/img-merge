@@ -1888,7 +1888,7 @@
         '<div class="adj-row">' +
         '<span class="adj-label" data-adj-reset="' +
         sp.key +
-        '" title="더블클릭하여 0으로 초기화">' +
+        '" title="클릭하면 0으로 되돌립니다">' +
         escapeHtml(sp.label) +
         '</span>' +
         '<input type="range" class="adj-slider" data-adj-key="' +
@@ -1899,12 +1899,12 @@
         sp.max +
         '" step="' +
         sp.step +
-        '" value="0" />' +
+        '" value="0" title="더블클릭하면 0으로 되돌립니다" />' +
         '<button type="button" class="adj-val-btn" data-adj-reset="' +
         sp.key +
         '" data-adj-val="' +
         sp.key +
-        '" title="클릭하여 0으로 초기화">0</button>' +
+        '" title="클릭하면 0으로 되돌립니다">0</button>' +
         '</div>';
     }
     el.adjSlidersContainer.innerHTML = aHtml;
@@ -1941,11 +1941,11 @@
     el.fillModeHint.textContent =
       state.fillMode === 'image'
         ? state.clipImage
-          ? '캔버스에서 이미지 드래그 · 크기 조절'
-          : '이미지 미업로드 (기본 그라데이션 표시)'
+          ? '미리보기에서 이미지 드래그 · 크기 조절'
+          : '이미지 없음 (기본 그라데이션 표시)'
         : state.fillMode === 'color'
-          ? '지정한 단색으로 클리핑'
-          : '그라데이션 색상 클리핑';
+          ? '지정한 단색으로 채움'
+          : '그라데이션 색상으로 채움';
 
     // 업로드된 이미지 카드
     var hasImg = Boolean(state.clipImage);
@@ -2035,7 +2035,7 @@
 
     // 반전 · 외곽선 · 그림자
     setGroupActive(el.invertClipGroup, 'data-invert-clip', state.invertClip ? '1' : '0');
-    el.invertClipHint.textContent = state.invertClip ? '글자 모양을 투명/배경으로 뚫음' : '글자 내부에 채움';
+    el.invertClipHint.textContent = state.invertClip ? '글자 모양을 투명·배경으로 뚫음' : '글자 안쪽에 채움';
 
     el.strokeToggleBtn.classList.toggle('on', state.strokeEnabled);
     el.strokeToggleBtn.setAttribute('aria-checked', state.strokeEnabled ? 'true' : 'false');
@@ -2121,7 +2121,7 @@
     el.summaryDimsText.textContent = dimsText;
     el.toolbarDims.textContent = dimsText;
     el.summaryQualityPill.textContent =
-      state.exportFormat === 'png' ? '무손실 PNG 렌더링' : '100% 고화질 렌더링';
+      state.exportFormat === 'png' ? '무손실 고화질' : '고화질 출력';
 
     // 상단 미리보기 툴바 스위치
     var tBtns = el.targetSwitchGroup.querySelectorAll('[data-target-mode]');
@@ -2135,11 +2135,11 @@
     if (state.fillMode === 'image' && state.clipImage) {
       el.footerHintText.textContent =
         state.activeTarget === 'image'
-          ? '캔버스 안·밖(투명 영역) 어디든 드래그해 이미지를 옮기거나 핸들로 크기를 조절하세요. 캔버스 외곽 모서리로 출력 크기도 조절됩니다.'
-          : '텍스트를 드래그해 이동하거나 모서리로 글자 크기를 조절하세요. (빈 투명 영역 드래그 시 이미지 이동 · Tab: 전환)';
+          ? '미리보기 안팎 어디든 드래그해 이미지를 옮기거나 모서리 핸들로 크기를 조절하세요. 바깥 테두리를 드래그하면 출력 크기도 조절됩니다.'
+          : '텍스트를 드래그해 이동하거나 모서리 핸들로 글자 크기를 조절하세요. (빈 영역 드래그: 이미지 이동 · Tab: 대상 전환)';
     } else {
       el.footerHintText.textContent =
-        '텍스트를 드래그해 이동하고, 캔버스 외곽 모서리·변 핸들을 드래그해 출력 이미지 크기를 직접 조절할 수 있습니다.';
+        '텍스트를 드래그해 이동하고, 바깥 테두리·모서리 핸들을 드래그해 출력 이미지 크기를 직접 조절할 수 있습니다.';
     }
 
     syncExportActionsUI();
@@ -2151,17 +2151,21 @@
     el.headerSaveShortcutLabel.textContent = fmtLabel + ' 저장';
 
     el.downloadBtn.disabled = state.downloading;
+    el.downloadBtn.setAttribute('data-tooltip', fmtLabel + ' 파일로 저장\n단축키: Ctrl + S');
+    el.downloadBtn.removeAttribute('title');
     el.downloadBtnIcon.innerHTML = state.downloading ? ICONS.loader : ICONS.download;
     el.downloadBtnText.textContent = state.downloading ? '저장 중...' : fmtLabel + ' 저장';
     el.downloadBtnKbd.classList.toggle('hidden', state.downloading);
 
     el.copyBtn.disabled = state.copying;
+    el.copyBtn.setAttribute('data-tooltip', '클립보드에 ' + fmtLabel + ' 이미지 복사\n단축키: Ctrl + C');
+    el.copyBtn.removeAttribute('title');
     el.copyBtnIcon.innerHTML = state.copying
       ? ICONS.loader
       : state.copiedRecently
         ? ICONS.check
         : ICONS.copy;
-    el.copyBtnText.textContent = state.copiedRecently ? '복사됨!' : fmtLabel + ' 복사';
+    el.copyBtnText.textContent = state.copiedRecently ? '복사됨' : fmtLabel + ' 복사';
     el.copyBtnKbd.classList.toggle('hidden', state.copying || state.copiedRecently);
   }
 
@@ -2199,7 +2203,7 @@
     el.canvasResizeHud.classList.toggle('hidden', !isResizingCanvas);
     if (isResizingCanvas) {
       el.canvasResizeHud.textContent =
-        '캔버스 ' + state.canvasWidth.toLocaleString() + ' × ' + state.canvasHeight.toLocaleString() + ' px';
+        '출력 크기 ' + state.canvasWidth.toLocaleString() + ' × ' + state.canvasHeight.toLocaleString() + ' px';
     }
 
     var cw = state.canvasWidth;
@@ -2301,7 +2305,7 @@
       img.onload = function () {
         if (!img.naturalWidth || !img.naturalHeight) {
           URL.revokeObjectURL(url);
-          reject(new Error('유효하지 않은 이미지 해상도입니다: ' + fileName));
+          reject(new Error('올바르지 않은 이미지 크기입니다: ' + fileName));
           return;
         }
         resolve({ img: img, objectUrl: url });
@@ -2424,12 +2428,12 @@
     var blob = await canvasToBlobAsync(c, 'image/png');
     var sampleFile = new File([blob], 'sample-artwork.png', { type: 'image/png' });
     await applyUploadedImageFile(sampleFile);
-    pushToast('샘플 이미지를 올렸습니다! 캔버스에서 드래그·축소해 보세요.', 'success');
+    pushToast('샘플 이미지를 불러왔습니다. 드래그하여 위치와 크기를 조절해 보세요.', 'success');
   }
 
   async function loadCustomFontFile(file) {
     if (typeof FontFace === 'undefined') {
-      pushToast('현재 브라우저에서 로컬 폰트 파일 로드를 지원하지 않습니다.', 'error');
+      pushToast('현재 브라우저에서는 글꼴 파일 불러오기를 지원하지 않습니다.', 'error');
       return;
     }
     try {
@@ -2446,15 +2450,15 @@
         label: rawBase.slice(0, 14),
         family: familyName,
         cat: state.fontCategory === 'all' ? 'display' : state.fontCategory,
-        tag: '내 폰트'
+        tag: '내 글꼴'
       });
       state.fontFamily = familyName;
       renderFontGrid();
       commitHistory();
       scheduleRender();
-      pushToast('"' + rawBase + '" 폰트를 불러와 적용했습니다.', 'success');
+      pushToast('"' + rawBase + '" 글꼴을 불러와 적용했습니다.', 'success');
     } catch (err) {
-      pushToast('폰트 파일을 읽을 수 없습니다: ' + ((err && err.message) || file.name), 'error');
+      pushToast('글꼴 파일을 읽을 수 없습니다: ' + ((err && err.message) || file.name), 'error');
     }
   }
 
@@ -2472,14 +2476,14 @@
       if ((f.type && f.type.indexOf('image/') === 0) || ACCEPTED_IMAGE_EXT.test(name)) {
         try {
           await applyUploadedImageFile(f);
-          pushToast('이미지를 텍스트에 클리핑했습니다. 드래그해 위치·크기를 조절하세요!', 'success');
+          pushToast('글자에 이미지를 채웠습니다. 드래그하여 위치와 크기를 조절해 보세요.', 'success');
         } catch (err) {
-          pushToast((err && err.message) || '이미지 로드에 실패했습니다.', 'error');
+          pushToast((err && err.message) || '이미지를 불러오지 못했습니다.', 'error');
         }
         return;
       }
     }
-    pushToast('지원하는 이미지 또는 폰트(.ttf, .otf, .woff) 파일이 아닙니다.', 'error');
+    pushToast('지원하는 이미지 또는 글꼴(.ttf, .otf, .woff, .woff2) 파일이 아닙니다.', 'error');
   }
 
   function handleRemoveClipImage() {
@@ -2489,7 +2493,7 @@
     state.activeTarget = 'text';
     commitHistory();
     scheduleRender();
-    pushToast('클리핑 이미지를 비웠습니다. (Ctrl+Z로 복원 가능)', 'info');
+    pushToast('채운 이미지를 비웠습니다. (Ctrl+Z로 되돌리기)', 'info');
   }
 
   function selectFontFamily(family) {
@@ -2973,7 +2977,7 @@
     var cw = state.canvasWidth;
     var ch = state.canvasHeight;
     if (cw * ch > MAX_CANVAS_AREA) {
-      throw new Error('출력 이미지 해상도가 브라우저 메모리 안전 한계를 초과했습니다.');
+      throw new Error('출력 이미지 크기가 기기 메모리 안전 한계를 초과했습니다.');
     }
     var exportCanvas = document.createElement('canvas');
     renderSceneToCanvas(exportCanvas, getEffectiveBgColor(format));
@@ -3051,7 +3055,7 @@
       !navigator.clipboard ||
       !navigator.clipboard.write
     ) {
-      pushToast('현재 브라우저 환경에서는 이미지 클립보드 복사를 지원하지 않습니다.', 'error');
+      pushToast('현재 브라우저에서는 이미지 클립보드 복사를 지원하지 않습니다.', 'error');
       return;
     }
 
@@ -3084,7 +3088,7 @@
         syncExportActionsUI();
       }, 2000);
 
-      pushToast(fmtLabel + ' 클리핑 이미지가 클립보드에 복사되었습니다.', 'success');
+      pushToast(fmtLabel + ' 이미지를 클립보드에 복사했습니다.', 'success');
     } catch (err) {
       pushToast((err && err.message) || '클립보드 복사에 실패했습니다.', 'error');
     } finally {
@@ -3138,7 +3142,7 @@
     }
     commitHistory();
     scheduleRender();
-    pushToast('텍스트를 캔버스 정중앙에 배치했습니다.', 'info');
+    pushToast('텍스트를 화면 정중앙에 맞췄습니다.', 'info');
   });
 
   el.uploadFontBtn.addEventListener('click', function () {
@@ -3221,27 +3225,23 @@
   });
 
   document.addEventListener('click', function (e) {
-    var typoReset = e.target.closest('button[data-typo-reset]');
+    var typoReset = e.target.closest('[data-typo-reset]');
     if (typoReset) {
       flushPendingHistory();
       var key = typoReset.getAttribute('data-typo-reset');
-      if (key === 'letterSpacing') state.letterSpacing = 0;
-      else if (key === 'lineHeight') state.lineHeight = 1.15;
-      else if (key === 'textRotation') state.textRotation = 0;
-      commitHistory();
-      scheduleRender();
-    }
-  });
-
-  document.addEventListener('dblclick', function (e) {
-    var typoLabel = e.target.closest('.adj-label[data-typo-reset]');
-    if (typoLabel) {
-      flushPendingHistory();
-      var key = typoLabel.getAttribute('data-typo-reset');
       if (key === 'fontSize') state.fontSize = 148;
       else if (key === 'letterSpacing') state.letterSpacing = 0;
       else if (key === 'lineHeight') state.lineHeight = 1.15;
       else if (key === 'textRotation') state.textRotation = 0;
+      commitHistory();
+      scheduleRender();
+      return;
+    }
+
+    var strokeReset = e.target.closest('[data-stroke-reset]');
+    if (strokeReset) {
+      flushPendingHistory();
+      state.strokeWidth = 10;
       commitHistory();
       scheduleRender();
     }
@@ -3388,7 +3388,7 @@
     commitHistory();
   });
 
-  el.imgScaleResetLabel.addEventListener('dblclick', function () {
+  el.imgScaleResetLabel.addEventListener('click', function () {
     flushPendingHistory();
     fitImageToTextBounds();
     commitHistory();
@@ -3406,7 +3406,7 @@
     scheduleRender();
   });
 
-  el.imgOverlayResetLabel.addEventListener('dblclick', function () {
+  el.imgOverlayResetLabel.addEventListener('click', function () {
     flushPendingHistory();
     state.imgOverlayAlpha = 0;
     commitHistory();
@@ -3445,9 +3445,9 @@
   });
 
   el.adjSlidersContainer.addEventListener('click', function (e) {
-    var valBtn = e.target.closest('button[data-adj-reset]');
-    if (!valBtn || !state.clipImage) return;
-    var key = valBtn.getAttribute('data-adj-reset');
+    var resetEl = e.target.closest('[data-adj-reset]');
+    if (!resetEl || !state.clipImage) return;
+    var key = resetEl.getAttribute('data-adj-reset');
     if (state.clipImage.adjustments[key] !== 0) {
       flushPendingHistory();
       state.clipImage.adjustments[key] = 0;
@@ -3457,10 +3457,11 @@
   });
 
   el.adjSlidersContainer.addEventListener('dblclick', function (e) {
-    var lbl = e.target.closest('.adj-label[data-adj-reset]');
-    if (!lbl || !state.clipImage) return;
+    var resetEl = e.target.closest('.adj-label[data-adj-reset], input.adj-slider[data-adj-key]');
+    if (!resetEl || !state.clipImage) return;
+    var key = resetEl.getAttribute('data-adj-reset') || resetEl.getAttribute('data-adj-key');
+    if (!key || state.clipImage.adjustments[key] === 0) return;
     flushPendingHistory();
-    var key = lbl.getAttribute('data-adj-reset');
     state.clipImage.adjustments[key] = 0;
     commitHistory();
     scheduleRender();
@@ -3563,7 +3564,7 @@
     commitHistory();
     scheduleRender();
   });
-  el.gradAngleReset.addEventListener('dblclick', function () {
+  el.gradAngleReset.addEventListener('click', function () {
     flushPendingHistory();
     state.gradAngle = 135;
     commitHistory();
@@ -3712,21 +3713,11 @@
   });
 
   el.shadowBody.addEventListener('click', function (e) {
-    var btn = e.target.closest('button[data-sh-reset]');
-    if (!btn) return;
+    var resetEl = e.target.closest('[data-sh-reset]');
+    if (!resetEl) return;
     flushPendingHistory();
-    var key = btn.getAttribute('data-sh-reset');
-    state[key] = 0;
-    commitHistory();
-    scheduleRender();
-  });
-
-  el.shadowBody.addEventListener('dblclick', function (e) {
-    var lbl = e.target.closest('.adj-label[data-sh-reset]');
-    if (!lbl) return;
-    flushPendingHistory();
-    var key = lbl.getAttribute('data-sh-reset');
-    state[key] = 0;
+    var key = resetEl.getAttribute('data-sh-reset');
+    state[key] = key === 'shadowOpacity' ? 35 : 0;
     commitHistory();
     scheduleRender();
   });
@@ -3811,7 +3802,7 @@
       state.canvasAspect = state.canvasWidth / state.canvasHeight;
       commitHistory();
       scheduleRender();
-      pushToast('텍스트 크기에 맞춰 이미지 해상도를 조절했습니다.', 'info');
+      pushToast('글자 크기에 맞춰 출력 이미지 크기를 조절했습니다.', 'info');
       return;
     }
 
@@ -3828,7 +3819,7 @@
       state.canvasAspect = state.canvasWidth / state.canvasHeight;
       commitHistory();
       scheduleRender();
-      pushToast('업로드한 이미지 원본 해상도로 맞췄습니다.', 'info');
+      pushToast('올린 이미지의 원래 크기로 맞췄습니다.', 'info');
       return;
     }
 
@@ -4039,7 +4030,7 @@
         if (file) {
           e.preventDefault();
           applyUploadedImageFile(file).then(function () {
-            pushToast('클립보드 이미지를 텍스트에 클리핑했습니다!', 'success');
+            pushToast('클립보드 이미지를 글자에 채웠습니다.', 'success');
           });
           return;
         }

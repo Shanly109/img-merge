@@ -105,6 +105,7 @@
     downloadAllBtn: document.getElementById("downloadAllBtn"),
     downloadAllIcon: document.getElementById("downloadAllIcon"),
     downloadAllText: document.getElementById("downloadAllText"),
+    downloadAllKbd: document.getElementById("downloadAllKbd"),
     downloadZipBtn: document.getElementById("downloadZipBtn"),
     downloadZipIcon: document.getElementById("downloadZipIcon"),
     toolbarStats: document.getElementById("toolbarStats"),
@@ -269,7 +270,7 @@
     var h = loaded.img.naturalHeight;
     if (w > MAX_CANVAS_SIDE || h > MAX_CANVAS_SIDE || w * h > MAX_CANVAS_AREA) {
       URL.revokeObjectURL(loaded.objectUrl);
-      throw new Error("캔버스 최대 허용 해상도를 초과한 이미지입니다: " + fileName);
+      throw new Error("처리 가능한 최대 크기를 초과한 이미지입니다: " + fileName);
     }
 
     var canvas = document.createElement("canvas");
@@ -278,7 +279,7 @@
     var ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) {
       URL.revokeObjectURL(loaded.objectUrl);
-      throw new Error("2D 캔버스 컨텍스트를 생성할 수 없습니다.");
+      throw new Error("이미지 처리 화면을 불러올 수 없습니다.");
     }
 
     var outMime = targetMime === "image/jpeg" || targetMime === "image/webp" ? targetMime : "image/png";
@@ -712,7 +713,7 @@
   async function copyItemToClipboard(item) {
     if (!item || state.copying) return;
     if (typeof ClipboardItem === "undefined" || !navigator.clipboard || !navigator.clipboard.write) {
-      pushToast("현재 브라우저 환경에서는 클립보드 이미지 복사를 지원하지 않습니다.", "error");
+      pushToast("현재 브라우저에서는 이미지 클립보드 복사를 지원하지 않습니다.", "error");
       return;
     }
 
@@ -736,7 +737,7 @@
         syncControlsUI();
       }, 2000);
 
-      pushToast("태그가 제거된 클린 PNG 이미지가 클립보드에 복사되었습니다.", "success");
+      pushToast("태그가 제거된 PNG 이미지를 클립보드에 복사했습니다.", "success");
     } catch (err) {
       pushToast((err && err.message) || "클립보드 복사에 실패했습니다.", "error");
     } finally {
@@ -934,7 +935,7 @@
     } else if (total === 0) {
       el.summaryTitle.textContent = "대기 중";
       el.summaryDesc.textContent = "스텔스 픽셀(Alpha/RGB LSB), EXIF, XMP, C2PA, 텍스트 메타 제거";
-      el.toolbarStats.textContent = "이미지를 추가하면 처리 결과가 표시됩니다";
+      el.toolbarStats.textContent = "이미지를 드래그해 넣으면 자동으로 처리됩니다";
     } else {
       el.summaryTitle.textContent = "총 " + total + "장 정리 완료 · 태그 발견 " + taggedCount + "장";
       el.summaryDesc.textContent = stealthCount > 0 ? "스텔스 픽셀(Alpha/RGB LSB) " + stealthCount + "장 포함 · 남은 태그 없음 확인 완료" : "모든 메타 정보가 깨끗하게 제거되었습니다";
@@ -944,6 +945,9 @@
     el.downloadAllBtn.disabled = total === 0 || busy || state.downloadingAll;
     el.downloadAllIcon.innerHTML = state.downloadingAll ? ICONS.loader : ICONS.download;
     el.downloadAllText.textContent = state.downloadingAll ? "저장 중..." : total > 1 ? "전체 저장 (" + total + "장)" : "다시 저장";
+    if (el.downloadAllKbd) {
+      el.downloadAllKbd.classList.toggle("hidden", state.downloadingAll);
+    }
 
     el.downloadZipBtn.disabled = total === 0 || busy || state.downloadingZip;
     el.downloadZipIcon.innerHTML = state.downloadingZip ? ICONS.loader : ICONS.archive;
@@ -960,6 +964,15 @@
       if (state.items[i].uid === state.selectedUid) return state.items[i];
     }
     return state.items.length > 0 ? state.items[0] : null;
+  }
+
+  function calcInlineNameSize(str) {
+    var s = String(str || "");
+    var units = 0;
+    for (var i = 0; i < s.length; i += 1) {
+      units += s.charCodeAt(i) > 0x7f ? 2 : 1;
+    }
+    return Math.max(6, Math.min(44, units + 1));
   }
 
   function renderListUI() {
@@ -1054,6 +1067,8 @@
           "</span>" +
           '<input type="text" class="inline-name-input" data-name-uid="' +
           escapeHtml(item.uid) +
+          '" size="' +
+          calcInlineNameSize(computedBase) +
           '" value="' +
           escapeHtml(computedBase) +
           '" aria-label="저장할 파일 이름 편집" data-tooltip="클릭하여 이 이미지의 파일명만 개별 지정할 수 있습니다" />' +
@@ -1075,13 +1090,13 @@
           "</button>" +
           '<button type="button" class="btn-card-action" data-action="copy" data-uid="' +
           escapeHtml(item.uid) +
-          '" data-tooltip="클린 PNG 이미지를 클립보드에 복사">' +
+          '" data-tooltip="태그가 제거된 PNG 이미지를 클립보드에 복사">' +
           ICONS.copy +
           "<span>복사</span>" +
           "</button>" +
           '<button type="button" class="btn-card-action primary" data-action="save-one" data-uid="' +
           escapeHtml(item.uid) +
-          '" data-tooltip="이 이미지를 지정된 파일명으로 다운로드">' +
+          '" data-tooltip="이 이미지를 지정한 파일명으로 저장">' +
           ICONS.downloadMini +
           "<span>저장</span>" +
           "</button>" +
@@ -1131,7 +1146,9 @@
       for (var k = 0; k < total; k += 1) {
         if (state.items[k].uid === uid) {
           if (document.activeElement !== inputs[i]) {
-            inputs[i].value = computeItemBaseName(state.items[k], k, total);
+            var nextVal = computeItemBaseName(state.items[k], k, total);
+            inputs[i].value = nextVal;
+            inputs[i].setAttribute("size", String(calcInlineNameSize(nextVal)));
           }
           var extSpan = inputs[i].parentElement ? inputs[i].parentElement.querySelector(".inline-ext-badge") : null;
           if (extSpan) {
@@ -1379,6 +1396,7 @@
   el.metaList.addEventListener("input", function (e) {
     var input = e.target;
     if (!(input instanceof HTMLInputElement) || !input.hasAttribute("data-name-uid")) return;
+    input.setAttribute("size", String(calcInlineNameSize(input.value)));
     var uid = input.getAttribute("data-name-uid");
     for (var i = 0; i < state.items.length; i += 1) {
       if (state.items[i].uid === uid) {

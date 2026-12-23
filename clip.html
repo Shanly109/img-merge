@@ -35,7 +35,7 @@
         } catch (_) {}
       })();
     </script>
-        <link rel="stylesheet" href="./css/common.css" />
+    <link rel="stylesheet" href="./css/common.css" />
     <link rel="stylesheet" href="./css/clip.css" />
   </head>
   <body>
@@ -52,8 +52,8 @@
             <polyline points="17 8 12 3 7 8" />
             <line x1="12" x2="12" y1="3" y2="15" />
           </svg>
-          <p class="window-drop-title">여기에 이미지를 놓아 텍스트에 클리핑하세요</p>
-          <p class="window-drop-sub">이미지 파일 또는 무료 폰트 파일(.ttf, .otf, .woff, .woff2) 드롭을 지원합니다</p>
+          <p class="window-drop-title">여기에 이미지를 놓아 글자에 채우세요</p>
+          <p class="window-drop-sub">이미지 파일 또는 글꼴 파일(.ttf, .otf, .woff, .woff2)을 놓아 바로 적용할 수 있습니다</p>
         </div>
       </div>
 
@@ -81,7 +81,7 @@
           <div class="header-right">
             <div class="shortcut-hints">
               <span class="shortcut-item">
-                <span>실행취소</span>
+                <span>실행 취소</span>
                 <kbd class="ui-kbd">Ctrl+Z</kbd>
               </span>
               <span class="shortcut-dot">·</span>
@@ -181,7 +181,7 @@ SMILE ^^@</textarea>
               <!-- 글자 크기 / 스타일 / 정렬 -->
               <div class="field-group">
                 <div class="adj-row wide-val">
-                  <span class="adj-label" data-typo-reset="fontSize" title="두 번 클릭하면 기본 크기(148px)로 되돌립니다">글자 크기</span>
+                  <span class="adj-label" data-typo-reset="fontSize" title="클릭하면 기본 크기(148px)로 되돌립니다">글자 크기</span>
                   <input id="fontSizeSlider" type="range" class="adj-slider" min="16" max="500" step="1" value="148" />
                   <input id="fontSizeInput" type="number" class="num-mini-input" min="8" max="2000" value="148" title="글자 크기 (px)" />
                 </div>
@@ -214,19 +214,19 @@ SMILE ^^@</textarea>
 
                 <div class="adj-sliders-list" style="margin-top: 3px">
                   <div class="adj-row">
-                    <span class="adj-label" data-typo-reset="letterSpacing" title="두 번 클릭하면 0px로 되돌립니다">자간</span>
+                    <span class="adj-label" data-typo-reset="letterSpacing" title="클릭하면 0px로 되돌립니다">자간</span>
                     <input id="letterSpacingSlider" type="range" class="adj-slider" min="-25" max="100" step="1" value="0" />
-                    <button id="letterSpacingValBtn" type="button" class="adj-val-btn" data-typo-reset="letterSpacing" title="누르면 0px로 되돌립니다">0px</button>
+                    <button id="letterSpacingValBtn" type="button" class="adj-val-btn" data-typo-reset="letterSpacing" title="클릭하면 0px로 되돌립니다">0px</button>
                   </div>
                   <div class="adj-row">
-                    <span class="adj-label" data-typo-reset="lineHeight" title="두 번 클릭하면 1.15로 되돌립니다">줄간격</span>
+                    <span class="adj-label" data-typo-reset="lineHeight" title="클릭하면 1.15로 되돌립니다">줄간격</span>
                     <input id="lineHeightSlider" type="range" class="adj-slider" min="0.7" max="2.4" step="0.05" value="1.15" />
-                    <button id="lineHeightValBtn" type="button" class="adj-val-btn" data-typo-reset="lineHeight" title="누르면 1.15로 되돌립니다">1.15</button>
+                    <button id="lineHeightValBtn" type="button" class="adj-val-btn" data-typo-reset="lineHeight" title="클릭하면 1.15로 되돌립니다">1.15</button>
                   </div>
                   <div class="adj-row">
-                    <span class="adj-label" data-typo-reset="textRotation" title="두 번 클릭하면 0°로 되돌립니다">회전</span>
+                    <span class="adj-label" data-typo-reset="textRotation" title="클릭하면 0°로 되돌립니다">회전</span>
                     <input id="textRotationSlider" type="range" class="adj-slider" min="-180" max="180" step="1" value="0" />
-                    <button id="textRotationValBtn" type="button" class="adj-val-btn" data-typo-reset="textRotation" title="누르면 0°로 되돌립니다">0°</button>
+                    <button id="textRotationValBtn" type="button" class="adj-val-btn" data-typo-reset="textRotation" title="클릭하면 0°로 되돌립니다">0°</button>
                   </div>
                 </div>
               </div>
@@ -284,7 +284,7 @@ SMILE ^^@</textarea>
                     <span>채울 이미지 올리기</span>
                   </div>
                   <p class="add-subtext">
-                    <strong>드래그 앤 드롭</strong> 또는 <kbd class="ui-kbd">Ctrl+V</kbd> 붙여넣기
+                    <strong>드래그 앤 드롭</strong> 또는 <kbd class="ui-kbd">Ctrl+V</kbd> 붙여넣기 지원
                   </p>
                 </button>
 
@@ -307,7 +307,7 @@ SMILE ^^@</textarea>
                         <p id="imgNameLabel" class="item-name"></p>
                         <div class="item-top-actions">
                           <button id="replaceImgBtn" type="button" class="btn-icon-sm" title="다른 이미지로 교체"></button>
-                          <button id="removeImgBtn" type="button" class="btn-icon-sm danger" title="이미지 비우기 (단축키: Delete)"></button>
+                          <button id="removeImgBtn" type="button" class="btn-icon-sm danger" title="채운 이미지 비우기&#10;단축키: Delete"></button>
                         </div>
                       </div>
                       <div class="item-bottom-row">
@@ -342,14 +342,14 @@ SMILE ^^@</textarea>
                     </div>
 
                     <div class="adj-row wide-val">
-                      <span class="adj-label" id="imgScaleResetLabel" title="두 번 클릭하면 텍스트 맞춤 크기로 되돌립니다">크기 배율</span>
+                      <span class="adj-label" id="imgScaleResetLabel" title="클릭하면 텍스트 맞춤 크기로 되돌립니다">크기 배율</span>
                       <input id="imgScaleSlider" type="range" class="adj-slider" min="10" max="300" step="1" value="100" />
-                      <button id="imgScaleValBtn" type="button" class="adj-val-btn non-zero" title="누르면 100%로 맞춥니다">100%</button>
+                      <button id="imgScaleValBtn" type="button" class="adj-val-btn non-zero" title="클릭하면 원본 비율(100%)로 맞춥니다">100%</button>
                     </div>
 
                     <!-- 이미지 위 색상 오버레이(틴트) -->
                     <div class="adj-row wide-val">
-                      <span class="adj-label" id="imgOverlayResetLabel" title="두 번 클릭하면 색상 겹침을 0%로 끕니다">색상 겹침</span>
+                      <span class="adj-label" id="imgOverlayResetLabel" title="클릭하면 색상 겹침을 끕니다">색상 겹침</span>
                       <input id="imgOverlayAlphaSlider" type="range" class="adj-slider" min="0" max="100" step="1" value="0" />
                       <div style="display:flex;align-items:center;justify-content:flex-end;gap:4px">
                         <input id="imgOverlayColorPicker" type="color" value="#3b82f6" class="color-picker-input" style="width:20px;height:20px;padding:1px" title="이미지 위에 살짝 입힐 색상" />
@@ -435,9 +435,9 @@ SMILE ^^@</textarea>
                 </div>
 
                 <div id="gradAngleRow" class="adj-row">
-                  <span class="adj-label" id="gradAngleReset" title="두 번 클릭하면 135°로 되돌립니다">각도</span>
+                  <span class="adj-label" id="gradAngleReset" title="클릭하면 135°로 되돌립니다">각도</span>
                   <input id="gradAngleSlider" type="range" class="adj-slider" min="0" max="360" step="1" value="135" />
-                  <button id="gradAngleValBtn" type="button" class="adj-val-btn non-zero" title="누르면 135°로 되돌립니다">135°</button>
+                  <button id="gradAngleValBtn" type="button" class="adj-val-btn non-zero" title="클릭하면 135°로 되돌립니다">135°</button>
                 </div>
 
                 <div class="field-group">
@@ -467,7 +467,7 @@ SMILE ^^@</textarea>
               <div class="field-group">
                 <div class="row-between">
                   <label class="field-label">채우기 방향</label>
-                  <span id="invertClipHint" class="field-hint">글자 내부에 채움</span>
+                  <span id="invertClipHint" class="field-hint">글자 안쪽에 채움</span>
                 </div>
                 <div id="invertClipGroup" class="grid-2">
                   <button type="button" data-invert-clip="0" class="seg-btn bold active" title="글자 모양 안쪽에 이미지나 색상을 채웁니다">
@@ -505,7 +505,7 @@ SMILE ^^@</textarea>
                   </div>
 
                   <div class="adj-row">
-                    <span class="adj-label">두께</span>
+                    <span class="adj-label" data-stroke-reset="strokeWidth" title="클릭하면 기본 두께(10px)로 되돌립니다">두께</span>
                     <input id="strokeWidthSlider" type="range" class="adj-slider" min="1" max="80" step="1" value="10" />
                     <span id="strokeWidthLabel" class="font-mono" style="font-size:10px;text-align:right;color:var(--text-main)">10px</span>
                   </div>
@@ -552,24 +552,24 @@ SMILE ^^@</textarea>
 
                   <div class="adj-sliders-list">
                     <div class="adj-row">
-                      <span class="adj-label">진하기</span>
+                      <span class="adj-label" data-sh-reset="shadowOpacity" title="클릭하면 기본 진하기(35%)로 되돌립니다">진하기</span>
                       <input id="shadowOpacitySlider" type="range" class="adj-slider" min="0" max="100" step="1" value="35" />
                       <span id="shadowOpacityLabel" class="font-mono" style="font-size:10px;text-align:right">35%</span>
                     </div>
                     <div class="adj-row">
-                      <span class="adj-label" data-sh-reset="shadowBlur" title="두 번 클릭하면 0px로 되돌립니다">번짐</span>
+                      <span class="adj-label" data-sh-reset="shadowBlur" title="클릭하면 0px로 되돌립니다">번짐</span>
                       <input id="shadowBlurSlider" type="range" class="adj-slider" min="0" max="100" step="1" value="18" />
-                      <button id="shadowBlurValBtn" type="button" class="adj-val-btn non-zero" data-sh-reset="shadowBlur">18px</button>
+                      <button id="shadowBlurValBtn" type="button" class="adj-val-btn non-zero" data-sh-reset="shadowBlur" title="클릭하면 0px로 되돌립니다">18px</button>
                     </div>
                     <div class="adj-row">
-                      <span class="adj-label" data-sh-reset="shadowX" title="두 번 클릭하면 0px로 되돌립니다">가로 위치</span>
+                      <span class="adj-label" data-sh-reset="shadowX" title="클릭하면 0px로 되돌립니다">가로 위치</span>
                       <input id="shadowXSlider" type="range" class="adj-slider" min="-100" max="100" step="1" value="0" />
-                      <button id="shadowXValBtn" type="button" class="adj-val-btn" data-sh-reset="shadowX">0px</button>
+                      <button id="shadowXValBtn" type="button" class="adj-val-btn" data-sh-reset="shadowX" title="클릭하면 0px로 되돌립니다">0px</button>
                     </div>
                     <div class="adj-row">
-                      <span class="adj-label" data-sh-reset="shadowY" title="두 번 클릭하면 0px로 되돌립니다">세로 위치</span>
+                      <span class="adj-label" data-sh-reset="shadowY" title="클릭하면 0px로 되돌립니다">세로 위치</span>
                       <input id="shadowYSlider" type="range" class="adj-slider" min="-100" max="100" step="1" value="10" />
-                      <button id="shadowYValBtn" type="button" class="adj-val-btn non-zero" data-sh-reset="shadowY">10px</button>
+                      <button id="shadowYValBtn" type="button" class="adj-val-btn non-zero" data-sh-reset="shadowY" title="클릭하면 0px로 되돌립니다">10px</button>
                     </div>
                   </div>
                 </div>
@@ -713,18 +713,18 @@ SMILE ^^@</textarea>
             <div id="planSummaryBox" class="plan-summary">
               <div class="row-between">
                 <span id="summaryDimsText" class="plan-dims">1,200 × 720 px</span>
-                <span id="summaryQualityPill" class="quality-pill">고화질 클리핑</span>
+                <span id="summaryQualityPill" class="quality-pill">무손실 고화질</span>
               </div>
             </div>
 
             <div class="export-actions">
-              <button id="downloadBtn" type="button" class="btn-download" title="단축키: Ctrl + S (PNG 바로 다운로드)">
+              <button id="downloadBtn" type="button" class="btn-download" title="PNG 파일로 저장&#10;단축키: Ctrl + S">
                 <span id="downloadBtnIcon" style="display: inline-flex"></span>
                 <span id="downloadBtnText" class="truncate">PNG 저장</span>
                 <kbd id="downloadBtnKbd" class="kbd-on-primary">Ctrl+S</kbd>
               </button>
 
-              <button id="copyBtn" type="button" class="btn-copy" title="단축키: Ctrl + C (클립보드에 이미지 복사)">
+              <button id="copyBtn" type="button" class="btn-copy" title="클립보드에 PNG 이미지 복사&#10;단축키: Ctrl + C">
                 <span id="copyBtnIcon" style="display: inline-flex"></span>
                 <span id="copyBtnText" class="truncate">PNG 복사</span>
                 <kbd id="copyBtnKbd" class="ui-kbd">Ctrl+C</kbd>
@@ -740,7 +740,7 @@ SMILE ^^@</textarea>
               <span class="preview-label">미리보기</span>
               <span id="toolbarDims" class="preview-dims">1,200 × 720 px</span>
               <div class="zoom-controls" style="margin-left: 2px">
-                <button id="undoBtn" type="button" class="zoom-btn zoom-icon-btn" disabled title="실행 취소 (단축키: Ctrl + Z)">
+                <button id="undoBtn" type="button" class="zoom-btn zoom-icon-btn" disabled title="실행 취소&#10;단축키: Ctrl + Z">
                   <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 7v6h6" />
                     <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
@@ -757,7 +757,7 @@ SMILE ^^@</textarea>
 
             <div class="preview-controls">
               <!-- 드래그 조작 대상 전환 -->
-              <div id="targetSwitchGroup" class="target-switch" title="미리보기에서 조작할 대상을 선택합니다&#10;단축키: Tab">
+              <div id="targetSwitchGroup" class="target-switch" title="미리보기에서 조작할 대상 전환&#10;단축키: Tab">
                 <button type="button" data-target-mode="text" class="target-btn active-text">
                   <span>텍스트 이동·크기</span>
                 </button>
@@ -776,9 +776,9 @@ SMILE ^^@</textarea>
               </button>
 
               <div id="backdropGroup" class="backdrop-switch">
-                <button type="button" data-backdrop="checker" class="backdrop-btn active">체크</button>
-                <button type="button" data-backdrop="light" class="backdrop-btn">밝게</button>
-                <button type="button" data-backdrop="dark" class="backdrop-btn">어둡게</button>
+                <button type="button" data-backdrop="checker" class="backdrop-btn active" title="투명 영역 확인용 체크무늬 배경">체크</button>
+                <button type="button" data-backdrop="light" class="backdrop-btn" title="밝은 미리보기 배경">밝게</button>
+                <button type="button" data-backdrop="dark" class="backdrop-btn" title="어두운 미리보기 배경">어둡게</button>
               </div>
 
               <div class="zoom-controls">
@@ -822,16 +822,16 @@ SMILE ^^@</textarea>
                 <div id="snapGuideV" class="snap-guide-v hidden"></div>
                 <div id="snapGuideH" class="snap-guide-h hidden"></div>
 
-                <!-- 캔버스 외곽 모서리·변 크기 조절 핸들 -->
+                <!-- 출력 이미지 외곽 모서리·변 크기 조절 핸들 -->
                 <div id="canvasResizeGroup" class="canvas-resize-group">
-                  <div class="canvas-handle corner" data-canvas-dir="nw" title="드래그하여 캔버스 크기 조절&#10;Shift: 비율 유지 · Alt: 중심 대칭"></div>
-                  <div class="canvas-handle edge-h" data-canvas-dir="n" title="드래그하여 캔버스 위쪽 크기 조절"></div>
-                  <div class="canvas-handle corner" data-canvas-dir="ne" title="드래그하여 캔버스 크기 조절&#10;Shift: 비율 유지 · Alt: 중심 대칭"></div>
-                  <div class="canvas-handle edge-v" data-canvas-dir="e" title="드래그하여 캔버스 오른쪽 크기 조절"></div>
-                  <div class="canvas-handle corner" data-canvas-dir="se" title="드래그하여 캔버스 크기 조절&#10;Shift: 비율 유지 · Alt: 중심 대칭"></div>
-                  <div class="canvas-handle edge-h" data-canvas-dir="s" title="드래그하여 캔버스 아래쪽 크기 조절"></div>
-                  <div class="canvas-handle corner" data-canvas-dir="sw" title="드래그하여 캔버스 크기 조절&#10;Shift: 비율 유지 · Alt: 중심 대칭"></div>
-                  <div class="canvas-handle edge-v" data-canvas-dir="w" title="드래그하여 캔버스 왼쪽 크기 조절"></div>
+                  <div class="canvas-handle corner" data-canvas-dir="nw" title="드래그하여 출력 크기 조절&#10;Shift: 비율 유지 · Alt: 중심 대칭"></div>
+                  <div class="canvas-handle edge-h" data-canvas-dir="n" title="드래그하여 위쪽 출력 크기 조절"></div>
+                  <div class="canvas-handle corner" data-canvas-dir="ne" title="드래그하여 출력 크기 조절&#10;Shift: 비율 유지 · Alt: 중심 대칭"></div>
+                  <div class="canvas-handle edge-v" data-canvas-dir="e" title="드래그하여 오른쪽 출력 크기 조절"></div>
+                  <div class="canvas-handle corner" data-canvas-dir="se" title="드래그하여 출력 크기 조절&#10;Shift: 비율 유지 · Alt: 중심 대칭"></div>
+                  <div class="canvas-handle edge-h" data-canvas-dir="s" title="드래그하여 아래쪽 출력 크기 조절"></div>
+                  <div class="canvas-handle corner" data-canvas-dir="sw" title="드래그하여 출력 크기 조절&#10;Shift: 비율 유지 · Alt: 중심 대칭"></div>
+                  <div class="canvas-handle edge-v" data-canvas-dir="w" title="드래그하여 왼쪽 출력 크기 조절"></div>
                 </div>
                 <div id="canvasResizeHud" class="canvas-resize-hud hidden"></div>
 
@@ -867,7 +867,7 @@ SMILE ^^@</textarea>
           </div>
 
           <div class="preview-footer-hint">
-            <span id="footerHintText">캔버스에서 텍스트를 드래그해 이동하고 모서리 핸들로 글자 크기를 조절하세요. 이미지를 올리면 이미지도 드래그·크기 조절해 겹칠 수 있습니다.</span>
+            <span id="footerHintText">텍스트를 드래그해 이동하고, 바깥 테두리·모서리 핸들을 드래그해 출력 이미지 크기를 직접 조절할 수 있습니다.</span>
             <span class="font-mono" style="font-size: 10px">방향키: 1px 이동 · Shift+방향키: 10px</span>
           </div>
         </section>
@@ -878,7 +878,7 @@ SMILE ^^@</textarea>
         <div class="confirm-modal-card">
           <div>
             <h3 id="navConfirmTitle" class="confirm-modal-title">수정 중인 내용이 있습니다</h3>
-            <p class="confirm-modal-desc">페이지를 이동하면 현재 편집 중인 텍스트와 클리핑 작업이 초기화됩니다. 정말 이동하시겠습니까?</p>
+            <p class="confirm-modal-desc">페이지를 이동하면 현재 작업 중인 텍스트와 이미지 설정이 초기화됩니다. 정말 이동하시겠습니까?</p>
           </div>
           <div class="confirm-modal-actions">
             <button id="navCancelBtn" type="button" class="btn-modal-cancel">계속 작업하기</button>

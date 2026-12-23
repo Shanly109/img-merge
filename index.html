@@ -125,7 +125,7 @@
                   <span id="reverseOrderIcon" style="display: inline-flex"></span>
                   <span>순서 반전</span>
                 </button>
-                <button id="resetAllBtn" type="button" class="btn-mini danger" title="모든 이미지 비우기 (단축키: Delete)" disabled>
+                <button id="resetAllBtn" type="button" class="btn-mini danger" title="목록의 이미지 모두 비우기&#10;단축키: Delete" disabled>
                   <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
                     <path d="M3 3v5h5" />
@@ -504,7 +504,7 @@
                   </div>
 
                   <div class="adj-row-wide">
-                    <span class="adj-label" data-txt-reset="fontSize" title="누르면 기본 글자 크기로 되돌립니다">글자 크기</span>
+                    <span class="adj-label" data-txt-reset="fontSize" title="클릭하면 기본 글자 크기로 되돌립니다">글자 크기</span>
                     <input id="txtSizeSlider" type="range" class="adj-slider" min="12" max="240" step="1" value="36" />
                     <input id="txtSizeInput" type="number" class="num-mini" min="8" max="1600" value="36" title="글자 크기 (px)" />
                   </div>
@@ -543,7 +543,7 @@
                   </div>
 
                   <div class="adj-row-wide">
-                    <span class="adj-label" data-txt-reset="textStrokeWidth" title="누르면 글자 테두리를 없앱니다">글자 테두리</span>
+                    <span class="adj-label" data-txt-reset="textStrokeWidth" title="클릭하면 글자 테두리를 없앱니다">글자 테두리</span>
                     <input id="txtStrokeSlider" type="range" class="adj-slider" min="0" max="24" step="1" value="0" />
                     <div style="display: flex; align-items: center; justify-content: flex-end; gap: 3px">
                       <input id="txtStrokeColorPicker" type="color" value="#18181b" class="color-picker-mini" style="width: 18px; height: 18px" title="글자 테두리 색상" />
@@ -564,7 +564,7 @@
                   </div>
 
                   <div class="adj-row-wide">
-                    <span class="adj-label" data-txt-reset="boxBgOpacity" title="누르면 박스 배경을 켜거나 끕니다">박스 배경</span>
+                    <span class="adj-label" data-txt-reset="boxBgOpacity" title="클릭하면 박스 배경을 켜거나 끕니다">박스 배경</span>
                     <input id="txtBgOpacitySlider" type="range" class="adj-slider" min="0" max="100" step="1" value="78" />
                     <div style="display: flex; align-items: center; justify-content: flex-end; gap: 3px">
                       <input id="txtBgColorPicker" type="color" value="#18181b" class="color-picker-mini" style="width: 18px; height: 18px" title="박스 배경 색상" />
@@ -573,7 +573,7 @@
                   </div>
 
                   <div class="adj-row-wide">
-                    <span class="adj-label" data-txt-reset="boxBorderWidth" title="누르면 박스 테두리를 없앱니다">박스 테두리</span>
+                    <span class="adj-label" data-txt-reset="boxBorderWidth" title="클릭하면 박스 테두리를 없앱니다">박스 테두리</span>
                     <input id="txtBorderWidthSlider" type="range" class="adj-slider" min="0" max="20" step="1" value="2" />
                     <div style="display: flex; align-items: center; justify-content: flex-end; gap: 3px">
                       <input id="txtBorderColorPicker" type="color" value="#ffffff" class="color-picker-mini" style="width: 18px; height: 18px" title="박스 테두리 색상" />
@@ -590,7 +590,7 @@
                   </div>
 
                   <div class="adj-row-wide">
-                    <span class="adj-label" data-txt-reset="borderRadius" title="누르면 반듯한 직각 모서리로 되돌립니다">모서리 둥글기</span>
+                    <span class="adj-label" data-txt-reset="borderRadius" title="클릭하면 직각 모서리로 되돌립니다">모서리 둥글기</span>
                     <input id="txtRadiusSlider" type="range" class="adj-slider" min="0" max="100" step="1" value="12" />
                     <span id="txtRadiusLabel" class="font-mono" style="font-size: 10px; color: var(--text-muted); text-align: right">12px</span>
                   </div>
@@ -606,13 +606,13 @@
                   </div>
 
                   <div class="adj-row-wide">
-                    <span class="adj-label" data-txt-reset="padX" title="누르면 기본 좌우 여백으로 되돌립니다">좌우 여백</span>
+                    <span class="adj-label" data-txt-reset="padX" title="클릭하면 기본 좌우 여백으로 되돌립니다">좌우 여백</span>
                     <input id="txtPadXSlider" type="range" class="adj-slider" min="0" max="120" step="1" value="20" />
                     <span id="txtPadXLabel" class="font-mono" style="font-size: 10px; color: var(--text-muted); text-align: right">20px</span>
                   </div>
 
                   <div class="adj-row-wide">
-                    <span class="adj-label" data-txt-reset="padY" title="누르면 기본 상하 여백으로 되돌립니다">상하 여백</span>
+                    <span class="adj-label" data-txt-reset="padY" title="클릭하면 기본 상하 여백으로 되돌립니다">상하 여백</span>
                     <input id="txtPadYSlider" type="range" class="adj-slider" min="0" max="80" step="1" value="12" />
                     <span id="txtPadYLabel" class="font-mono" style="font-size: 10px; color: var(--text-muted); text-align: right">12px</span>
                   </div>
@@ -748,13 +748,13 @@
             <div id="planSummaryBox" class="plan-summary hidden"></div>
 
             <div class="export-actions">
-              <button id="downloadBtn" type="button" class="btn-download" title="단축키: Ctrl + S (PNG 바로 다운로드)" disabled>
+              <button id="downloadBtn" type="button" class="btn-download" title="PNG 파일로 저장&#10;단축키: Ctrl + S" disabled>
                 <span id="downloadBtnIcon" style="display: inline-flex"></span>
                 <span id="downloadBtnText" class="truncate">PNG 저장</span>
                 <kbd id="downloadBtnKbd" class="kbd-on-primary">Ctrl+S</kbd>
               </button>
 
-              <button id="copyBtn" type="button" class="btn-copy" title="단축키: Ctrl + C (PNG 클립보드 복사)&#10;Ctrl + X (복사 후 비우기)" disabled>
+              <button id="copyBtn" type="button" class="btn-copy" title="클립보드에 PNG 이미지 복사&#10;단축키: Ctrl + C · 복사+비우기: Ctrl + X" disabled>
                 <span id="copyBtnIcon" style="display: inline-flex"></span>
                 <span id="copyBtnText" class="truncate">PNG 복사</span>
                 <kbd id="copyBtnKbd" class="ui-kbd">Ctrl+C</kbd>
@@ -800,9 +800,9 @@
               </button>
 
               <div id="backdropGroup" class="backdrop-switch">
-                <button type="button" data-backdrop="checker" class="backdrop-btn active">체크</button>
-                <button type="button" data-backdrop="light" class="backdrop-btn">밝게</button>
-                <button type="button" data-backdrop="dark" class="backdrop-btn">어둡게</button>
+                <button type="button" data-backdrop="checker" class="backdrop-btn active" title="투명 영역 확인용 체크무늬 배경">체크</button>
+                <button type="button" data-backdrop="light" class="backdrop-btn" title="밝은 미리보기 배경">밝게</button>
+                <button type="button" data-backdrop="dark" class="backdrop-btn" title="어두운 미리보기 배경">어둡게</button>
               </div>
 
               <div class="zoom-controls">
@@ -851,14 +851,14 @@
                 </svg>
               </div>
               <h3 class="empty-title">합칠 이미지를 두 장 이상 넣어주세요</h3>
-              <p class="empty-desc">파일을 이 화면에 드래그 앤 드롭하거나, <strong>Ctrl+V</strong>로 클립보드 이미지를 바로 붙여넣을 수 있습니다.</p>
+              <p class="empty-desc">파일을 화면에 드래그 앤 드롭하거나 <strong>Ctrl+V</strong>로 클립보드 이미지를 바로 붙여넣을 수 있습니다.</p>
               <button id="emptyPickBtn" type="button" class="btn-empty-pick">
                 <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                   <polyline points="17 8 12 3 7 8" />
                   <line x1="12" x2="12" y1="3" y2="15" />
                 </svg>
-                <span>이미지 파일 선택하기</span>
+                <span>이미지 파일 선택하기 (여러 장 가능)</span>
               </button>
               <div class="empty-features">
                 <div>
@@ -885,7 +885,7 @@
                 </svg>
               </div>
               <h3 class="empty-title">선택된 이미지가 없습니다</h3>
-              <p class="empty-desc">업로드된 이미지가 모두 선택 해제되어 있습니다.<br />좌측 목록에서 저장할 이미지를 체크하거나 아래 버튼을 눌러 전체 선택해 주세요.</p>
+              <p class="empty-desc">추가된 이미지가 모두 선택 해제되어 있습니다.<br />좌측 목록에서 저장할 이미지를 체크하거나 아래 버튼을 눌러 전체 선택해 주세요.</p>
               <button id="selectAllFromEmptyBtn" type="button" class="btn-empty-pick">
                 <span>전체 이미지 다시 선택하기</span>
               </button>
@@ -898,7 +898,7 @@
                 <line x1="12" x2="12" y1="8" y2="12" />
                 <line x1="12" x2="12.01" y1="16" y2="16" />
               </svg>
-              <p style="margin: 0; font-size: 14px; font-weight: 700">미리보기 캔버스 한계를 초과했습니다</p>
+              <p style="margin: 0; font-size: 14px; font-weight: 700">처리 가능한 최대 이미지 크기를 초과했습니다</p>
               <p id="limitErrorReason" class="empty-desc"></p>
             </div>
 
@@ -937,7 +937,7 @@
                   <div class="crop-handle" data-crop-dir="w"></div>
                   <div id="exportCropPill" class="export-crop-pill">
                     <span id="exportCropDimsText"></span>
-                    <button id="exportCropCloseBtn" type="button" class="export-crop-pill-btn" title="영역 지정 해제 (Esc)">해제</button>
+                    <button id="exportCropCloseBtn" type="button" class="export-crop-pill-btn" title="영역 지정 해제&#10;단축키: Esc">해제</button>
                   </div>
                 </div>
               </div>

@@ -77,7 +77,7 @@
       canvas.toBlob(
         function (blob) {
           if (!blob) {
-            reject(new Error("이미지 인코딩에 실패했습니다. 해상도가 기기 메모리 한계를 초과했을 수 있습니다."));
+            reject(new Error("이미지 변환에 실패했습니다. 이미지 크기가 기기 메모리 한계를 초과했을 수 있습니다."));
             return;
           }
           resolve(blob);
@@ -96,14 +96,14 @@
       img.onload = function () {
         if (!img.naturalWidth || !img.naturalHeight) {
           URL.revokeObjectURL(url);
-          reject(new Error("유효하지 않은 이미지 해상도입니다: " + fileName));
+          reject(new Error("올바르지 않은 이미지 크기입니다: " + fileName));
           return;
         }
         resolve({ img: img, objectUrl: url });
       };
       img.onerror = function () {
         URL.revokeObjectURL(url);
-        reject(new Error("이미지를 디코딩할 수 없습니다: " + fileName));
+        reject(new Error("이미지를 불러올 수 없습니다: " + fileName));
       };
       img.src = url;
     });
@@ -369,6 +369,17 @@
         return rawHref + ".html";
       }
       return rawHref;
+    }
+
+    if (window.location.protocol === "file:") {
+      var navLinks = document.querySelectorAll("a.suite-nav-link[href]");
+      for (var n = 0; n < navLinks.length; n += 1) {
+        var curHref = navLinks[n].getAttribute("href");
+        var fixedHref = resolveSuiteHref(curHref);
+        if (fixedHref !== curHref) {
+          navLinks[n].setAttribute("href", fixedHref);
+        }
+      }
     }
 
     function openModal(targetHref) {

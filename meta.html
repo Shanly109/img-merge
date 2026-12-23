@@ -17,7 +17,7 @@
                 } catch (_) {}
             })();
         </script>
-                <link rel="stylesheet" href="./css/common.css" />
+        <link rel="stylesheet" href="./css/common.css" />
         <link rel="stylesheet" href="./css/meta.css" />
     </head>
     <body>
@@ -32,8 +32,8 @@
                         <path d="M12 3 5 6v6c0 4.5 3 7.9 7 9 4-1.1 7-4.5 7-9V6l-7-3Z" />
                         <path d="m9 12 2 2 4-4" />
                     </svg>
-                    <p class="window-drop-title">여기에 이미지를 놓으면 메타태그가 즉시 제거됩니다</p>
-                    <p id="dropOverlaySub" class="window-drop-sub">여러 장을 한꺼번에 놓아도 모두 제거 후 자동으로 다운로드됩니다</p>
+                    <p class="window-drop-title">여기에 이미지를 놓아 태그를 제거하세요</p>
+                    <p id="dropOverlaySub" class="window-drop-sub">여러 장을 놓아도 태그 제거 후 자동으로 다운로드됩니다</p>
                 </div>
             </div>
 
@@ -104,7 +104,7 @@
                             </div>
 
                             <div class="acc-header-right mini-actions">
-                                <button id="resetAllBtn" type="button" class="btn-mini danger" title="처리된 모든 목록 비우기&#10;단축키: Delete" disabled>
+                                <button id="resetAllBtn" type="button" class="btn-mini danger" title="목록의 이미지 모두 비우기&#10;단축키: Delete" disabled>
                                     <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
                                         <path d="M3 3v5h5" />
@@ -266,13 +266,13 @@
                         </div>
 
                         <div class="export-actions">
-                            <button id="downloadAllBtn" type="button" class="btn-download" title="목록의 이미지 전체 다시 다운로드&#10;단축키: Ctrl + S" disabled>
+                            <button id="downloadAllBtn" type="button" class="btn-download" title="목록의 이미지 전체 저장&#10;단축키: Ctrl + S" disabled>
                                 <span id="downloadAllIcon" style="display: inline-flex"></span>
                                 <span id="downloadAllText" class="truncate">전체 저장</span>
-                                <kbd class="kbd-on-primary">Ctrl+S</kbd>
+                                <kbd id="downloadAllKbd" class="kbd-on-primary">Ctrl+S</kbd>
                             </button>
 
-                            <button id="downloadZipBtn" type="button" class="btn-copy" title="처리된 모든 이미지를 ZIP 파일 하나로 묶어 다운로드합니다" disabled>
+                            <button id="downloadZipBtn" type="button" class="btn-copy" title="목록의 모든 이미지를 ZIP 파일 하나로 묶어 저장합니다" disabled>
                                 <span id="downloadZipIcon" style="display: inline-flex"></span>
                                 <span class="truncate">ZIP 묶음 저장</span>
                             </button>
@@ -289,12 +289,12 @@
                         </div>
 
                         <div class="preview-controls">
-                            <button id="copySelectedBtn" type="button" class="zoom-btn" title="선택된 이미지를 클립보드에 복사&#10;단축키: Ctrl + C" disabled>
+                            <button id="copySelectedBtn" type="button" class="zoom-btn" title="선택한 이미지를 클립보드에 복사&#10;단축키: Ctrl + C" disabled>
                                 <span id="copySelectedIcon" style="display: inline-flex"></span>
                                 <span id="copySelectedText">선택 복사</span>
                             </button>
 
-                            <button id="clearResultsBtn" type="button" class="zoom-btn danger" title="제거 결과 목록 전체 삭제&#10;단축키: Delete" disabled>
+                            <button id="clearResultsBtn" type="button" class="zoom-btn danger" title="제거 결과 목록 모두 삭제&#10;단축키: Delete" disabled>
                                 <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M3 6h18" />
                                     <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
@@ -304,9 +304,9 @@
                             </button>
 
                             <div id="backdropGroup" class="backdrop-switch">
-                                <button type="button" data-backdrop="checker" class="backdrop-btn active">체크</button>
-                                <button type="button" data-backdrop="light" class="backdrop-btn">밝게</button>
-                                <button type="button" data-backdrop="dark" class="backdrop-btn">어둡게</button>
+                                <button type="button" data-backdrop="checker" class="backdrop-btn active" title="투명 영역 확인용 체크무늬 배경">체크</button>
+                                <button type="button" data-backdrop="light" class="backdrop-btn" title="밝은 미리보기 배경">밝게</button>
+                                <button type="button" data-backdrop="dark" class="backdrop-btn" title="어두운 미리보기 배경">어둡게</button>
                             </div>
                         </div>
                     </div>
@@ -362,7 +362,7 @@
                         <button id="lightboxCloseBtn" type="button" class="btn-mini">닫기 (Esc)</button>
                     </div>
                     <div id="lightboxBody" class="lightbox-body checker-light">
-                        <img id="lightboxImg" src="" alt="클린 이미지 미리보기" />
+                        <img id="lightboxImg" src="" alt="태그 제거 이미지 미리보기" />
                     </div>
                 </div>
             </div>

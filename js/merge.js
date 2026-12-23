@@ -1986,10 +1986,10 @@
     var limitReason = null;
     if (canvasWidth > MAX_CANVAS_SIDE || canvasHeight > MAX_CANVAS_SIDE) {
       exceedsLimit = true;
-      limitReason = "결과 이미지의 가로 또는 세로 길이(" + canvasWidth.toLocaleString() + " × " + canvasHeight.toLocaleString() + " px)가 브라우저 캔버스 한계(" + MAX_CANVAS_SIDE.toLocaleString() + " px)를 초과합니다.";
+      limitReason = "결과 이미지의 가로 또는 세로 길이(" + canvasWidth.toLocaleString() + " × " + canvasHeight.toLocaleString() + " px)가 처리 가능한 최대 크기(" + MAX_CANVAS_SIDE.toLocaleString() + " px)를 초과합니다.";
     } else if (area > MAX_CANVAS_AREA) {
       exceedsLimit = true;
-      limitReason = "결과 이미지의 총 픽셀 수(" + (area / 1000000).toFixed(1) + " MP)가 브라우저 캔버스 안전 한계(약 268.4 MP)를 초과합니다.";
+      limitReason = "결과 이미지의 총 픽셀 수(" + (area / 1000000).toFixed(1) + " MP)가 처리 가능한 안전 한계(약 268.4 MP)를 초과합니다.";
     }
 
     return {
@@ -2273,7 +2273,7 @@
 
     var ctx = canvas.getContext("2d");
     if (!ctx) {
-      throw new Error("브라우저 2D 캔버스를 초기화할 수 없습니다.");
+      throw new Error("이미지 처리 화면을 불러올 수 없습니다.");
     }
 
     ctx.clearRect(0, 0, plan.canvasWidth, plan.canvasHeight);
@@ -2301,7 +2301,7 @@
 
     var ctx = canvas.getContext("2d");
     if (!ctx) {
-      throw new Error("브라우저 2D 캔버스를 초기화할 수 없습니다.");
+      throw new Error("이미지 처리 화면을 불러올 수 없습니다.");
     }
 
     ctx.clearRect(0, 0, rw, rh);
@@ -2463,7 +2463,7 @@
             spec.key +
             '" data-index="' +
             i +
-            '" title="더블클릭하여 0으로 초기화">' +
+            '" title="클릭하면 0으로 되돌립니다">' +
             escapeHtml(spec.label) +
             "</span>" +
             '<input type="range" class="adj-slider" data-adj-key="' +
@@ -2478,7 +2478,7 @@
             spec.step +
             '" value="' +
             curVal +
-            '" />' +
+            '" title="더블클릭하면 0으로 되돌립니다" />' +
             '<button type="button" class="adj-val-btn' +
             (curVal !== 0 ? " non-zero" : "") +
             '" data-reset-key="' +
@@ -2487,7 +2487,7 @@
             spec.key +
             '" data-index="' +
             i +
-            '" title="클릭하여 0으로 초기화">' +
+            '" title="클릭하면 0으로 되돌립니다">' +
             escapeHtml(curText) +
             "</button>" +
             "</div>";
@@ -2507,7 +2507,7 @@
           i +
           '" data-reset-all-uid="' +
           escapeHtml(img.uid) +
-          '" title="이 이미지의 모든 보정·필터를 원본 상태로 초기화합니다"' +
+          '" title="이 이미지의 모든 보정·필터를 원래 상태로 되돌립니다"' +
           (hasEdits ? "" : " disabled") +
           ">초기화</button>" +
           "</div>" +
@@ -2739,7 +2739,7 @@
     } else if (state.mergePlan && state.mergePlan.unifiedAxisLabel) {
       el.frameScaleHint.textContent = state.mergePlan.unifiedAxisLabel;
     } else {
-      el.frameScaleHint.textContent = state.frameScale === "smallest" ? "확대 최소화" : state.frameScale === "first" ? "1번 이미지 기준" : "고해상도 유지";
+      el.frameScaleHint.textContent = state.frameScale === "smallest" ? "확대 최소화" : state.frameScale === "first" ? "1번 이미지 기준" : "고화질 유지";
     }
 
     setGroupActive(el.fitModeGroup, "data-fit", state.fitMode);
@@ -2924,7 +2924,7 @@
       el.planSummaryBox.classList.remove("hidden");
       el.planSummaryBox.classList.toggle("exceeds", plan.exceedsLimit);
       if (plan.exceedsLimit) {
-        el.planSummaryBox.innerHTML = '<div class="exceeds-row">' + ICONS.alert + "<div>" + '<p class="exceeds-title">캔버스 크기 한계 초과</p>' + '<p class="exceeds-desc">' + escapeHtml(plan.limitReason || "") + "</p>" + "</div>" + "</div>";
+        el.planSummaryBox.innerHTML = '<div class="exceeds-row">' + ICONS.alert + "<div>" + '<p class="exceeds-title">최대 이미지 크기 초과</p>' + '<p class="exceeds-desc">' + escapeHtml(plan.limitReason || "") + "</p>" + "</div>" + "</div>";
       } else {
         var anyAdjusted = getActiveImages().some(hasImageAdjustments);
         var hasTexts = state.textLayers.length > 0;
@@ -2944,10 +2944,10 @@
           '<span class="quality-pill' +
           (isPureLossless || isEditedLossless ? " lossless" : "") +
           '">' +
-          (isPureLossless ? "1:1 픽셀 무손실" : isEditedLossless ? (hasTexts ? "텍스트 적용 · 무손실" : "보정 적용 · 무손실") : "고화질 렌더링") +
+          (isPureLossless ? "1:1 픽셀 무손실" : isEditedLossless ? (hasTexts ? "텍스트 적용 · 무손실" : "보정 적용 · 무손실") : "고화질 출력") +
           "</span>" +
           "</div>" +
-          (isPartial ? '<div style="margin-top:3px;font-size:10px;color:var(--text-muted);font-family:var(--font-mono)">전체 캔버스: ' + plan.canvasWidth.toLocaleString() + " × " + plan.canvasHeight.toLocaleString() + " px (X:" + reg.x + ", Y:" + reg.y + ")</div>" : "");
+          (isPartial ? '<div style="margin-top:3px;font-size:10px;color:var(--text-muted);font-family:var(--font-mono)">전체 크기: ' + plan.canvasWidth.toLocaleString() + " × " + plan.canvasHeight.toLocaleString() + " px (X:" + reg.x + ", Y:" + reg.y + ")</div>" : "");
       }
     }
 
@@ -2962,17 +2962,17 @@
 
     var canExport = Boolean(plan && !plan.exceedsLimit);
     el.downloadBtn.disabled = !canExport || state.downloading;
-    el.downloadBtn.setAttribute("data-tooltip", "단축키: Ctrl + S (" + scopePrefix + fmtLabel + " 바로 다운로드)");
+    el.downloadBtn.setAttribute("data-tooltip", scopePrefix + fmtLabel + " 파일로 저장\n단축키: Ctrl + S");
     el.downloadBtn.removeAttribute("title");
     el.downloadBtnIcon.innerHTML = state.downloading ? ICONS.loader : ICONS.download;
-    el.downloadBtnText.textContent = state.downloading ? "생성 중..." : scopePrefix + fmtLabel + " 저장";
+    el.downloadBtnText.textContent = state.downloading ? "저장 중..." : scopePrefix + fmtLabel + " 저장";
     el.downloadBtnKbd.classList.toggle("hidden", state.downloading);
 
     el.copyBtn.disabled = !canExport || state.copying;
-    el.copyBtn.setAttribute("data-tooltip", "단축키: Ctrl + C (" + scopePrefix + fmtLabel + " 클립보드 복사)\nCtrl + X (복사 후 비우기)");
+    el.copyBtn.setAttribute("data-tooltip", "클립보드에 " + scopePrefix + fmtLabel + " 이미지 복사\n단축키: Ctrl + C · 복사+비우기: Ctrl + X");
     el.copyBtn.removeAttribute("title");
     el.copyBtnIcon.innerHTML = state.copying ? ICONS.loader : state.copiedRecently ? ICONS.check : ICONS.copy;
-    el.copyBtnText.textContent = state.copiedRecently ? "복사됨!" : scopePrefix + fmtLabel + " 복사";
+    el.copyBtnText.textContent = state.copiedRecently ? "복사됨" : scopePrefix + fmtLabel + " 복사";
     el.copyBtnKbd.classList.toggle("hidden", state.copying || state.copiedRecently);
   }
 
@@ -3108,7 +3108,7 @@
       el.noSelectedCard.classList.add("hidden");
       el.limitErrorCard.classList.remove("hidden");
       el.canvasHolder.classList.add("hidden");
-      el.limitErrorReason.innerHTML = escapeHtml(plan.limitReason || "") + " 좌측 <strong>크기 맞춰 붙이기</strong> 탭에서 기준 해상도를 <strong>작은 이미지</strong>로 선택해 주세요.";
+      el.limitErrorReason.innerHTML = escapeHtml(plan.limitReason || "") + " 좌측 <strong>크기 맞춰 붙이기</strong>에서 기준 크기를 <strong>작은 이미지 기준</strong>으로 선택해 주세요.";
     } else {
       el.emptyStateCard.classList.add("hidden");
       el.noSelectedCard.classList.add("hidden");
@@ -3605,7 +3605,7 @@
         try {
           renderPlanToCanvas(el.previewCanvas, plan, getEffectiveBgColor());
         } catch (err) {
-          pushToast((err && err.message) || "미리보기 렌더링 중 오류가 발생했습니다.", "error");
+          pushToast((err && err.message) || "미리보기를 그리는 중 오류가 발생했습니다.", "error");
         }
       }
       var uids = Object.keys(pendingThumbUids);
@@ -3690,7 +3690,7 @@
           function (err) {
             return {
               ok: false,
-              message: (err && err.message) || file.name + " 로드 실패",
+              message: (err && err.message) || file.name + " 불러오기 실패",
             };
           },
         );
@@ -3858,7 +3858,7 @@
       throw new Error(state.images.length > 0 ? "저장할 이미지를 최소 1장 이상 선택(체크)해 주세요." : "합칠 이미지를 먼저 추가해 주세요.");
     }
     if (state.mergePlan.exceedsLimit) {
-      throw new Error(state.mergePlan.limitReason || "캔버스 최대 해상도를 초과했습니다.");
+      throw new Error(state.mergePlan.limitReason || "처리 가능한 최대 이미지 크기를 초과했습니다.");
     }
 
     var activeImages = getActiveImages();
@@ -3871,7 +3871,7 @@
       throw new Error("저장할 이미지를 먼저 선택해 주세요.");
     }
     if (plan.exceedsLimit) {
-      throw new Error(plan.limitReason || "캔버스 최대 해상도를 초과했습니다.");
+      throw new Error(plan.limitReason || "처리 가능한 최대 이미지 크기를 초과했습니다.");
     }
 
     var offscreen = document.createElement("canvas");
@@ -3958,7 +3958,7 @@
     if (!plan || plan.exceedsLimit || state.copying) return;
 
     if (typeof ClipboardItem === "undefined" || !navigator.clipboard || !navigator.clipboard.write) {
-      pushToast("현재 브라우저 환경에서는 이미지 클립보드 복사를 지원하지 않습니다.", "error");
+      pushToast("현재 브라우저에서는 이미지 클립보드 복사를 지원하지 않습니다.", "error");
       return;
     }
 
@@ -4002,7 +4002,7 @@
           syncExportActionsUI();
         }, 2000);
 
-        pushToast((wasPartial ? "선택 영역 " : "") + fmtLabel + " 이미지가 클립보드에 복사되었습니다.", "success");
+        pushToast((wasPartial ? "선택 영역 " : "") + fmtLabel + " 이미지를 클립보드에 복사했습니다.", "success");
       }
     } catch (err) {
       pushToast((err && err.message) || "클립보드 복사에 실패했습니다.", "error");
@@ -4087,7 +4087,7 @@
       return;
     }
 
-    var valResetBtn = e.target.closest("button.adj-val-btn[data-reset-key]");
+    var valResetBtn = e.target.closest("[data-reset-key]");
     if (valResetBtn) {
       var rIndex = Number(valResetBtn.getAttribute("data-index"));
       var rKey = valResetBtn.getAttribute("data-reset-key");
@@ -5082,7 +5082,7 @@
         return;
       }
       if (state.mergePlan.exceedsLimit) {
-        pushToast(state.mergePlan.limitReason || "캔버스 최대 해상도를 초과했습니다.", "error");
+        pushToast(state.mergePlan.limitReason || "처리 가능한 최대 이미지 크기를 초과했습니다.", "error");
         return;
       }
       handleDownload();
@@ -5111,7 +5111,7 @@
         return;
       }
       if (state.mergePlan.exceedsLimit) {
-        pushToast(state.mergePlan.limitReason || "캔버스 최대 해상도를 초과했습니다.", "error");
+        pushToast(state.mergePlan.limitReason || "처리 가능한 최대 이미지 크기를 초과했습니다.", "error");
         return;
       }
       handleCopyClipboard(undefined, isKeyX);
@@ -5342,7 +5342,7 @@
     state.exportRegion = null;
     syncControlsUI();
     syncPreviewLayoutUI();
-    pushToast("저장 영역을 전체 캔버스 범위로 초기화했습니다.", "info");
+    pushToast("저장 영역을 전체 이미지 범위로 되돌렸습니다.", "info");
   });
 
   window.addEventListener("keyup", function (e) {
