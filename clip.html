@@ -91,7 +91,7 @@
           Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR",
           "Malgun Gothic", sans-serif;
         --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-          "Courier New", monospace;
+          "Courier New", "Pretendard Variable", Pretendard, sans-serif;
 
         --bg-page: #f7f7f5;
         --text-main: #18181b;
@@ -2279,6 +2279,95 @@
         }
       }
 
+      /* 좌측 메뉴 토글(아코디언) 섹션 */
+      .controls-aside {
+        gap: 8px;
+      }
+
+      .acc-section {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .acc-header {
+        width: 100%;
+        min-height: 36px;
+        padding: 7px 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        cursor: pointer;
+        user-select: none;
+        border-radius: 8px;
+        transition: background-color 140ms ease;
+      }
+
+      .acc-header:hover {
+        background-color: var(--panel-subtle);
+      }
+
+      .acc-section:not(.is-collapsed) .acc-header {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+
+      .acc-header-left {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .acc-chevron {
+        width: 14px;
+        height: 14px;
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .acc-section.is-collapsed .acc-chevron {
+        transform: rotate(-90deg);
+      }
+
+      .acc-header-right {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        min-width: 0;
+        flex-shrink: 0;
+      }
+
+      .acc-summary {
+        font-size: 10px;
+        color: var(--text-faint);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 155px;
+      }
+
+      .acc-body {
+        padding: 2px 10px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .acc-section.is-collapsed .acc-body {
+        display: none !important;
+      }
+
+      @media (min-width: 640px) {
+        .acc-header { padding: 8px 12px; }
+        .acc-body { padding: 2px 12px 12px; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         .animate-fade,
         .animate-toast {
@@ -2322,6 +2411,7 @@
               <nav class="suite-nav" aria-label="도구 전환">
                 <a href="index" class="suite-nav-link" title="이미지 합치기 스튜디오(IMG MERGE)로 이동">MERGE</a>
                 <a href="clip" class="suite-nav-link active" aria-current="page">CLIP</a>
+                <a href="meta" class="suite-nav-link" title="메타태그 제거기(IMG META)로 이동">META</a>
               </nav>
             </div>
           </div>
@@ -2369,17 +2459,20 @@
 
       <!-- 메인 스튜디오 -->
       <main class="studio-main">
-        <!-- 좌측 컨트롤 패널 -->
-        <aside class="controls-aside">
-          <!-- 1. 텍스트 및 무료 폰트 카드 -->
-          <section class="ui-panel control-card">
-            <div class="row-between">
-              <div class="card-title-group">
-                <h2 class="card-title">텍스트 및 폰트</h2>
-                <span id="fontLoadingBadge" class="count-badge hidden">폰트 로딩 중…</span>
+        <!-- 좌측 컨트롤 패널 (토글 아코디언 메뉴 - 기본 전체 열림) -->
+        <aside id="controlsAside" class="controls-aside">
+          <!-- 1. 텍스트 및 글꼴 카드 (기본 열림) -->
+          <section class="ui-panel acc-section" data-acc="text-font">
+            <div class="acc-header" role="button" tabindex="0" aria-expanded="true">
+              <div class="acc-header-left">
+                <span class="acc-chevron" aria-hidden="true">
+                  <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
+                <h2 class="card-title">텍스트 및 글꼴</h2>
+                <span id="fontLoadingBadge" class="count-badge hidden">글꼴 불러오는 중…</span>
               </div>
-              <div class="mini-actions">
-                <button id="centerTextBtn" type="button" class="btn-mini" title="텍스트를 캔버스 정중앙으로 정렬합니다">
+              <div class="acc-header-right mini-actions">
+                <button id="centerTextBtn" type="button" class="btn-mini" title="텍스트를 화면 정중앙으로 맞춥니다">
                   <svg class="icon-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="3" />
                     <path d="M12 2v4" /><path d="M12 18v4" /><path d="M2 12h4" /><path d="M18 12h4" />
@@ -2389,516 +2482,576 @@
               </div>
             </div>
 
-            <div class="field-group">
-              <textarea
-                id="textInput"
-                rows="2"
-                class="ui-textarea"
-                placeholder="클리핑할 텍스트를 자유롭게 입력하세요 (줄바꿈 지원)"
-              >웃으면 복이 와요
+            <div class="acc-body">
+              <div class="field-group">
+                <textarea
+                  id="textInput"
+                  rows="2"
+                  class="ui-textarea"
+                  placeholder="글자 모양으로 채울 내용을 입력하세요 (줄바꿈 가능)"
+                >웃으면 복이 와요
 SMILE ^^@</textarea>
-            </div>
-
-            <!-- 무료 폰트 선택 -->
-            <div class="field-group">
-              <div class="row-between">
-                <label class="field-label">무료 폰트 선택</label>
-                <button id="uploadFontBtn" type="button" class="btn-mini" title="내 PC의 무료 폰트 파일(.ttf, .otf, .woff, .woff2)을 불러와 적용합니다">
-                  <svg class="icon-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 5v14" /><path d="M5 12h14" />
-                  </svg>
-                  <span>폰트 파일 추가</span>
-                </button>
               </div>
 
-              <div id="fontCategoryBar" class="font-cat-bar">
-                <button type="button" data-font-cat="all" class="font-cat-btn active">전체</button>
-                <button type="button" data-font-cat="display" class="font-cat-btn">굵은 타이틀</button>
-                <button type="button" data-font-cat="sans" class="font-cat-btn">고딕·명조</button>
-                <button type="button" data-font-cat="hand" class="font-cat-btn">손글씨·감성</button>
-                <button type="button" data-font-cat="en" class="font-cat-btn">영문</button>
-              </div>
-
-              <div id="fontGrid" class="font-grid"></div>
-            </div>
-
-            <!-- 글자 크기 / 스타일 / 정렬 -->
-            <div class="field-group">
-              <div class="adj-row wide-val">
-                <span class="adj-label" data-typo-reset="fontSize" title="더블클릭하여 기본 크기(148px)로 초기화">글자 크기</span>
-                <input id="fontSizeSlider" type="range" class="adj-slider" min="16" max="500" step="1" value="148" />
-                <input id="fontSizeInput" type="number" class="num-mini-input" min="8" max="2000" value="148" title="글자 크기 (px)" />
-              </div>
-
-              <div class="typo-style-row" style="margin-top: 2px">
-                <div id="fontWeightGroup" class="btn-group-inline" title="글자 굵기 (폰트가 여러 굵기를 지원할 때 적용)">
-                  <button type="button" data-weight="400" class="btn-inline-seg" style="flex:1">보통</button>
-                  <button type="button" data-weight="700" class="btn-inline-seg" style="flex:1">굵게</button>
-                  <button type="button" data-weight="900" class="btn-inline-seg active" style="flex:1">최대</button>
-                </div>
-
-                <div class="btn-group-inline">
-                  <button id="italicToggleBtn" type="button" class="btn-inline-seg" title="기울임꼴 (Italic)" style="width: 30px; font-style: italic; font-family: Georgia, serif">
-                    I
-                  </button>
-                </div>
-
-                <div id="textAlignGroup" class="btn-group-inline" title="여러 줄 텍스트 정렬">
-                  <button type="button" data-align="left" class="btn-inline-seg" title="왼쪽 정렬">
-                    <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
-                  </button>
-                  <button type="button" data-align="center" class="btn-inline-seg active" title="가운데 정렬">
-                    <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-                  </button>
-                  <button type="button" data-align="right" class="btn-inline-seg" title="오른쪽 정렬">
-                    <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
-                  </button>
-                </div>
-              </div>
-
-              <div class="adj-sliders-list" style="margin-top: 3px">
-                <div class="adj-row">
-                  <span class="adj-label" data-typo-reset="letterSpacing" title="더블클릭하여 0px로 초기화">자간</span>
-                  <input id="letterSpacingSlider" type="range" class="adj-slider" min="-25" max="100" step="1" value="0" />
-                  <button id="letterSpacingValBtn" type="button" class="adj-val-btn" data-typo-reset="letterSpacing" title="클릭하여 0px로 초기화">0px</button>
-                </div>
-                <div class="adj-row">
-                  <span class="adj-label" data-typo-reset="lineHeight" title="더블클릭하여 1.15로 초기화">줄간격</span>
-                  <input id="lineHeightSlider" type="range" class="adj-slider" min="0.7" max="2.4" step="0.05" value="1.15" />
-                  <button id="lineHeightValBtn" type="button" class="adj-val-btn" data-typo-reset="lineHeight" title="클릭하여 1.15로 초기화">1.15</button>
-                </div>
-                <div class="adj-row">
-                  <span class="adj-label" data-typo-reset="textRotation" title="더블클릭하여 0°로 초기화">회전</span>
-                  <input id="textRotationSlider" type="range" class="adj-slider" min="-180" max="180" step="1" value="0" />
-                  <button id="textRotationValBtn" type="button" class="adj-val-btn" data-typo-reset="textRotation" title="클릭하여 0°로 초기화">0°</button>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- 2. 클리핑 소스 (이미지 업로드·보정 / 단색 / 그라데이션) -->
-          <section class="ui-panel control-card">
-            <div class="row-between">
-              <h2 class="card-title">클리핑 채우기</h2>
-              <span id="fillModeHint" class="field-hint">이미지를 올려 글자에 클리핑</span>
-            </div>
-
-            <div id="fillModeTabs" class="mode-tabs cols-3">
-              <button type="button" data-fill-mode="image" class="mode-tab-btn active">
-                <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect width="18" height="18" x="3" y="3" rx="2" />
-                  <circle cx="9" cy="9" r="2" />
-                  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-                </svg>
-                <span>이미지</span>
-              </button>
-              <button type="button" data-fill-mode="color" class="mode-tab-btn">
-                <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9" />
-                </svg>
-                <span>단색</span>
-              </button>
-              <button type="button" data-fill-mode="gradient" class="mode-tab-btn">
-                <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect width="18" height="18" x="3" y="3" rx="2" />
-                  <path d="M3 21 21 3" />
-                </svg>
-                <span>그라데이션</span>
-              </button>
-            </div>
-
-            <!-- [탭 1] 이미지 클리핑 패널 -->
-            <div id="fillImagePanel" class="mode-subpanel">
-              <button id="addZoneBtn" type="button" class="add-dropzone">
-                <div class="add-cta-pill">
-                  <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" x2="12" y1="3" y2="15" />
-                  </svg>
-                  <span>클리핑할 이미지 업로드</span>
-                </div>
-                <p class="add-subtext">
-                  <strong>드래그 앤 드롭</strong> 또는 <kbd class="ui-kbd">Ctrl+V</kbd> 붙여넣기
-                </p>
-              </button>
-
-              <div id="noImageSampleRow" class="row-between">
-                <span class="field-hint">이미지 없이 바로 테스트해 보시겠어요?</span>
-                <button id="loadSampleImgBtn" type="button" class="btn-mini" title="감각적인 고해상도 샘플 아트워크 이미지를 즉시 생성해 클리핑합니다">
-                  <span>샘플 이미지 올리기</span>
-                </button>
-              </div>
-
-              <!-- 업로드된 이미지 정보 + 배치 + 보정 -->
-              <div id="uploadedImageCard" class="image-item hidden">
-                <div class="image-item-main">
-                  <div id="imgThumbBox" class="thumb-box checker-light">
-                    <img id="imgThumbEl" src="" alt="" draggable="false" />
-                    <canvas id="imgThumbCanvas" class="hidden"></canvas>
-                  </div>
-                  <div class="item-body">
-                    <div class="item-top-row">
-                      <p id="imgNameLabel" class="item-name"></p>
-                      <div class="item-top-actions">
-                        <button id="replaceImgBtn" type="button" class="btn-icon-sm" title="다른 이미지로 교체"></button>
-                        <button id="removeImgBtn" type="button" class="btn-icon-sm danger" title="이미지 비우기 (단축키: Delete)"></button>
-                      </div>
-                    </div>
-                    <div class="item-bottom-row">
-                      <div class="item-meta">
-                        <span id="imgDimsLabel"></span>
-                        <span id="imgTransformTag" class="rot-tag hidden"></span>
-                        <span id="imgAdjustedBadge" class="adj-tag hidden">보정됨</span>
-                      </div>
-                      <div class="item-tools">
-                        <button id="imgFlipXBtn" type="button" class="btn-tool" title="이미지 좌우반전"></button>
-                        <button id="imgFlipYBtn" type="button" class="btn-tool" title="이미지 상하반전"></button>
-                        <button id="imgRotateBtn" type="button" class="btn-tool" title="이미지 90° 회전"></button>
-                        <button id="toggleAdjustPanelBtn" type="button" class="btn-tool active" title="이미지 색감·명도·대비·필터 보정 열기/닫기"></button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 이미지 크기 / 텍스트 겹침 빠른 조절 -->
-                <div style="border-top: 1px solid var(--panel-border); padding-top: 7px; display: flex; flex-direction: column; gap: 6px">
-                  <div class="row-between">
-                    <span class="field-label" style="font-size: 10.5px">이미지 크기 · 위치</span>
-                    <button id="lockImgRatioBtn" type="button" class="btn-mini active" title="모서리 드래그 및 슬라이더 조절 시 이미지 원본 비율 유지">
-                      <span>비율 유지</span>
-                    </button>
-                  </div>
-
-                  <div class="grid-3">
-                    <button id="fitImgToTextBtn" type="button" class="seg-btn h-26" title="텍스트 영역에 이미지가 빈틈없이 겹치도록 맞춤">텍스트 맞춤</button>
-                    <button id="fitImgToCanvasBtn" type="button" class="seg-btn h-26" title="캔버스 전체에 이미지를 꽉 채움">캔버스 채움</button>
-                    <button id="resetImgOriginalBtn" type="button" class="seg-btn h-26" title="이미지 원본 100% 픽셀 크기로 중앙 배치">원본 1:1</button>
-                  </div>
-
-                  <div class="adj-row wide-val">
-                    <span class="adj-label" id="imgScaleResetLabel" title="더블클릭하여 텍스트 맞춤 크기로 초기화">크기 배율</span>
-                    <input id="imgScaleSlider" type="range" class="adj-slider" min="10" max="300" step="1" value="100" />
-                    <button id="imgScaleValBtn" type="button" class="adj-val-btn non-zero" title="클릭하여 100%로 설정">100%</button>
-                  </div>
-
-                  <!-- 이미지 위 색상 오버레이(틴트) -->
-                  <div class="adj-row wide-val">
-                    <span class="adj-label" id="imgOverlayResetLabel" title="더블클릭하여 색상 오버레이 0%로 초기화">색상 겹침</span>
-                    <input id="imgOverlayAlphaSlider" type="range" class="adj-slider" min="0" max="100" step="1" value="0" />
-                    <div style="display:flex;align-items:center;justify-content:flex-end;gap:4px">
-                      <input id="imgOverlayColorPicker" type="color" value="#3b82f6" class="color-picker-input" style="width:20px;height:20px;padding:1px" title="이미지 위에 입힐 오버레이 색상" />
-                      <span id="imgOverlayAlphaLabel" class="font-mono" style="font-size:10px;color:var(--text-muted);min-width:26px;text-align:right">0%</span>
-                    </div>
-                  </div>
-
-                  <!-- 이미지를 작게 줄여 텍스트 일부에 겹칠 때 나머지 글자 영역 처리 -->
-                  <div class="row-between" style="padding-top: 2px">
-                    <span class="adj-label" style="cursor: default" title="이미지를 줄여서 텍스트 일부에만 겹쳤을 때, 이미지 바깥의 나머지 글자 영역을 처리하는 방식입니다">이미지 밖 글자</span>
-                    <div style="display:flex;align-items:center;gap:5px">
-                      <button id="imgBaseFillToggleBtn" type="button" class="btn-mini" title="전환: 나머지 글자 투명하게 비움 vs 지정 색상으로 글자 유지">
-                        <span id="imgBaseFillText">투명 비움</span>
-                      </button>
-                      <input id="imgBaseColorPicker" type="color" value="#18181b" class="color-picker-input hidden" style="width:22px;height:22px;padding:1px" title="이미지가 닿지 않는 나머지 글자 채움 색상" />
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 이미지 보정 패널 -->
-                <div id="imageAdjustPanel" class="item-edit-panel">
-                  <div class="row-between">
-                    <span class="field-label" style="font-size: 10.5px; display: inline-flex; align-items: center; gap: 4px">
-                      <span id="adjHeaderIcon" style="display:inline-flex"></span>
-                      <span>이미지 보정</span>
-                    </span>
-                    <button id="resetAdjustBtn" type="button" class="btn-mini" disabled title="모든 이미지 보정·필터를 원본 상태로 되돌립니다">
-                      초기화
-                    </button>
-                  </div>
-
-                  <div id="filterToggleGrid" class="filter-toggle-grid">
-                    <button type="button" class="filter-pill-btn" data-filter-key="grayscale">흑백</button>
-                    <button type="button" class="filter-pill-btn" data-filter-key="sepia">세피아</button>
-                    <button type="button" class="filter-pill-btn" data-filter-key="invert">색상반전</button>
-                  </div>
-
-                  <div id="adjSlidersContainer" class="adj-sliders-list"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- [탭 2] 단색 클리핑 패널 -->
-            <div id="fillColorPanel" class="mode-subpanel hidden">
+              <!-- 무료 폰트 선택 -->
               <div class="field-group">
-                <label class="field-label">클리핑 색상 지정</label>
-                <div class="custom-color-row">
-                  <input id="solidColorPicker" type="color" value="#2563eb" class="color-picker-input" />
-                  <input id="solidColorText" type="text" value="#2563EB" maxlength="7" class="ui-input font-mono" style="text-transform: uppercase" />
-                </div>
-              </div>
-              <div class="field-group">
-                <span class="field-hint">추천 컬러 스와치</span>
-                <div id="solidSwatchGrid" class="swatch-grid"></div>
-              </div>
-            </div>
-
-            <!-- [탭 3] 그라데이션 클리핑 패널 -->
-            <div id="fillGradientPanel" class="mode-subpanel hidden">
-              <div class="row-between">
-                <div id="gradTypeGroup" class="btn-group-inline">
-                  <button type="button" data-grad-type="linear" class="btn-inline-seg active">선형 (Linear)</button>
-                  <button type="button" data-grad-type="radial" class="btn-inline-seg">방사형 (Radial)</button>
-                </div>
-                <button id="swapGradColorsBtn" type="button" class="btn-mini" title="그라데이션 시작·끝 색상 순서 바꾸기">색상 반전</button>
-              </div>
-
-              <div class="grid-2-gap2">
-                <div class="field-group">
-                  <label class="field-label">시작 색상</label>
-                  <div class="custom-color-row">
-                    <input id="gradColor1Picker" type="color" value="#6366f1" class="color-picker-input" />
-                    <input id="gradColor1Text" type="text" value="#6366F1" maxlength="7" class="ui-input font-mono" style="text-transform: uppercase" />
-                  </div>
-                </div>
-                <div class="field-group">
-                  <label class="field-label">끝 색상</label>
-                  <div class="custom-color-row">
-                    <input id="gradColor2Picker" type="color" value="#ec4899" class="color-picker-input" />
-                    <input id="gradColor2Text" type="text" value="#EC4899" maxlength="7" class="ui-input font-mono" style="text-transform: uppercase" />
-                  </div>
-                </div>
-              </div>
-
-              <div id="gradAngleRow" class="adj-row">
-                <span class="adj-label" id="gradAngleReset" title="더블클릭하여 135°로 초기화">각도</span>
-                <input id="gradAngleSlider" type="range" class="adj-slider" min="0" max="360" step="1" value="135" />
-                <button id="gradAngleValBtn" type="button" class="adj-val-btn non-zero" title="클릭하여 135°로 초기화">135°</button>
-              </div>
-
-              <div class="field-group">
-                <span class="field-hint">추천 그라데이션 프리셋</span>
-                <div id="gradSwatchGrid" class="grad-swatch-grid"></div>
-              </div>
-            </div>
-          </section>
-
-          <!-- 3. 클리핑 반전 · 외곽선 · 그림자 카드 -->
-          <section class="ui-panel control-card">
-            <h2 class="card-title">반전 · 외곽선 · 그림자</h2>
-
-            <!-- 클리핑 반전 스위치 -->
-            <div class="field-group">
-              <div class="row-between">
-                <label class="field-label">클리핑 방향 (반전)</label>
-                <span id="invertClipHint" class="field-hint">글자 내부에 채움</span>
-              </div>
-              <div id="invertClipGroup" class="grid-2">
-                <button type="button" data-invert-clip="0" class="seg-btn bold active" title="글자 모양 안쪽에 이미지나 색상을 클리핑합니다">
-                  일반 클리핑
-                </button>
-                <button type="button" data-invert-clip="1" class="seg-btn bold" title="클리핑을 반전하여 이미지·색상 판에서 글자 모양을 뚫어냅니다 (스텐실/녹아웃)">
-                  클리핑 반전 (뚫기)
-                </button>
-              </div>
-            </div>
-
-            <!-- 외곽선 (Stroke) 블록 -->
-            <div class="effect-block">
-              <div class="row-between">
-                <div class="card-title-group">
-                  <span class="field-label">외곽선 (Stroke)</span>
-                </div>
-                <button id="strokeToggleBtn" type="button" class="toggle-switch" role="switch" aria-checked="false" title="텍스트 외곽선 켜기/끄기"></button>
-              </div>
-
-              <div id="strokeBody" class="field-group hidden" style="gap: 7px">
-                <div class="field-group">
-                  <span class="field-hint">외곽선 클리핑 방식</span>
-                  <div id="strokeModeGroup" class="grid-3">
-                    <button type="button" data-stroke-mode="color" class="seg-btn h-26 active" title="글자 안은 클리핑하고 외곽선은 지정한 색상으로 그립니다">
-                      색상 외곽선
-                    </button>
-                    <button type="button" data-stroke-mode="clip-both" class="seg-btn h-26" title="글자 본체와 외곽선 영역까지 모두 합쳐서 이미지를 넓게 클리핑합니다">
-                      외곽선까지 클리핑
-                    </button>
-                    <button type="button" data-stroke-mode="clip-only" class="seg-btn h-26" title="글자 속은 비우고 외곽선 테두리 선에만 이미지를 클리핑합니다">
-                      외곽선만 클리핑
-                    </button>
-                  </div>
-                </div>
-
-                <div class="adj-row">
-                  <span class="adj-label">두께</span>
-                  <input id="strokeWidthSlider" type="range" class="adj-slider" min="1" max="80" step="1" value="10" />
-                  <span id="strokeWidthLabel" class="font-mono" style="font-size:10px;text-align:right;color:var(--text-main)">10px</span>
-                </div>
-
                 <div class="row-between">
-                  <span class="field-hint">모서리 모양</span>
-                  <div id="strokeJoinGroup" class="btn-group-inline">
-                    <button type="button" data-join="round" class="btn-inline-seg active">둥글게</button>
-                    <button type="button" data-join="miter" class="btn-inline-seg">각지게</button>
-                    <button type="button" data-join="bevel" class="btn-inline-seg">깎임</button>
-                  </div>
+                  <label class="field-label">무료 글꼴 선택</label>
+                  <button id="uploadFontBtn" type="button" class="btn-mini" title="내 기기의 글꼴 파일(.ttf, .otf, .woff, .woff2)을 불러와 적용합니다">
+                    <svg class="icon-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 5v14" /><path d="M5 12h14" />
+                    </svg>
+                    <span>글꼴 파일 추가</span>
+                  </button>
                 </div>
 
-                <div id="strokeColorRow" class="custom-color-row">
-                  <input id="strokeColorPicker" type="color" value="#18181b" class="color-picker-input" />
-                  <input id="strokeColorText" type="text" value="#18181B" maxlength="7" class="ui-input font-mono" style="text-transform: uppercase" />
+                <div id="fontCategoryBar" class="font-cat-bar">
+                  <button type="button" data-font-cat="all" class="font-cat-btn active">전체</button>
+                  <button type="button" data-font-cat="display" class="font-cat-btn">굵은 제목</button>
+                  <button type="button" data-font-cat="sans" class="font-cat-btn">고딕·명조</button>
+                  <button type="button" data-font-cat="hand" class="font-cat-btn">손글씨·감성</button>
+                  <button type="button" data-font-cat="en" class="font-cat-btn">영문</button>
                 </div>
-              </div>
-            </div>
 
-            <!-- 그림자 (Shadow) 블록 -->
-            <div class="effect-block">
-              <div class="row-between">
-                <div class="card-title-group">
-                  <span class="field-label">그림자 (Shadow)</span>
-                </div>
-                <button id="shadowToggleBtn" type="button" class="toggle-switch" role="switch" aria-checked="false" title="드롭 그림자 켜기/끄기"></button>
+                <div id="fontGrid" class="font-grid"></div>
               </div>
 
-              <div id="shadowBody" class="field-group hidden" style="gap: 6px">
-                <div class="row-between">
-                  <span class="field-hint">빠른 스타일</span>
-                  <div id="shadowPresetGroup" class="mini-actions">
-                    <button type="button" data-sh-preset="soft" class="preset-btn">부드럽게</button>
-                    <button type="button" data-sh-preset="hard" class="preset-btn">레트로 입체</button>
-                    <button type="button" data-sh-preset="glow" class="preset-btn">네온 광채</button>
+              <!-- 글자 크기 / 스타일 / 정렬 -->
+              <div class="field-group">
+                <div class="adj-row wide-val">
+                  <span class="adj-label" data-typo-reset="fontSize" title="두 번 클릭하면 기본 크기(148px)로 되돌립니다">글자 크기</span>
+                  <input id="fontSizeSlider" type="range" class="adj-slider" min="16" max="500" step="1" value="148" />
+                  <input id="fontSizeInput" type="number" class="num-mini-input" min="8" max="2000" value="148" title="글자 크기 (px)" />
+                </div>
+
+                <div class="typo-style-row" style="margin-top: 2px">
+                  <div id="fontWeightGroup" class="btn-group-inline" title="글자 굵기 (글꼴이 여러 굵기를 지원할 때 적용)">
+                    <button type="button" data-weight="400" class="btn-inline-seg" style="flex:1">보통</button>
+                    <button type="button" data-weight="700" class="btn-inline-seg" style="flex:1">굵게</button>
+                    <button type="button" data-weight="900" class="btn-inline-seg active" style="flex:1">더 굵게</button>
+                  </div>
+
+                  <div class="btn-group-inline">
+                    <button id="italicToggleBtn" type="button" class="btn-inline-seg" title="기울임꼴" style="width: 30px; font-style: italic; font-family: Georgia, serif">
+                      I
+                    </button>
+                  </div>
+
+                  <div id="textAlignGroup" class="btn-group-inline" title="여러 줄 텍스트 정렬">
+                    <button type="button" data-align="left" class="btn-inline-seg" title="왼쪽 정렬">
+                      <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+                    </button>
+                    <button type="button" data-align="center" class="btn-inline-seg active" title="가운데 정렬">
+                      <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                    </button>
+                    <button type="button" data-align="right" class="btn-inline-seg" title="오른쪽 정렬">
+                      <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
+                    </button>
                   </div>
                 </div>
 
-                <div class="custom-color-row">
-                  <input id="shadowColorPicker" type="color" value="#000000" class="color-picker-input" />
-                  <input id="shadowColorText" type="text" value="#000000" maxlength="7" class="ui-input font-mono" style="text-transform: uppercase" />
-                </div>
-
-                <div class="adj-sliders-list">
+                <div class="adj-sliders-list" style="margin-top: 3px">
                   <div class="adj-row">
-                    <span class="adj-label">불투명도</span>
-                    <input id="shadowOpacitySlider" type="range" class="adj-slider" min="0" max="100" step="1" value="35" />
-                    <span id="shadowOpacityLabel" class="font-mono" style="font-size:10px;text-align:right">35%</span>
+                    <span class="adj-label" data-typo-reset="letterSpacing" title="두 번 클릭하면 0px로 되돌립니다">자간</span>
+                    <input id="letterSpacingSlider" type="range" class="adj-slider" min="-25" max="100" step="1" value="0" />
+                    <button id="letterSpacingValBtn" type="button" class="adj-val-btn" data-typo-reset="letterSpacing" title="누르면 0px로 되돌립니다">0px</button>
                   </div>
                   <div class="adj-row">
-                    <span class="adj-label" data-sh-reset="shadowBlur" title="더블클릭하여 0px로 초기화">흐림</span>
-                    <input id="shadowBlurSlider" type="range" class="adj-slider" min="0" max="100" step="1" value="18" />
-                    <button id="shadowBlurValBtn" type="button" class="adj-val-btn non-zero" data-sh-reset="shadowBlur">18px</button>
+                    <span class="adj-label" data-typo-reset="lineHeight" title="두 번 클릭하면 1.15로 되돌립니다">줄간격</span>
+                    <input id="lineHeightSlider" type="range" class="adj-slider" min="0.7" max="2.4" step="0.05" value="1.15" />
+                    <button id="lineHeightValBtn" type="button" class="adj-val-btn" data-typo-reset="lineHeight" title="누르면 1.15로 되돌립니다">1.15</button>
                   </div>
                   <div class="adj-row">
-                    <span class="adj-label" data-sh-reset="shadowX" title="더블클릭하여 0px로 초기화">가로 X</span>
-                    <input id="shadowXSlider" type="range" class="adj-slider" min="-100" max="100" step="1" value="0" />
-                    <button id="shadowXValBtn" type="button" class="adj-val-btn" data-sh-reset="shadowX">0px</button>
-                  </div>
-                  <div class="adj-row">
-                    <span class="adj-label" data-sh-reset="shadowY" title="더블클릭하여 0px로 초기화">세로 Y</span>
-                    <input id="shadowYSlider" type="range" class="adj-slider" min="-100" max="100" step="1" value="10" />
-                    <button id="shadowYValBtn" type="button" class="adj-val-btn non-zero" data-sh-reset="shadowY">10px</button>
+                    <span class="adj-label" data-typo-reset="textRotation" title="두 번 클릭하면 0°로 되돌립니다">회전</span>
+                    <input id="textRotationSlider" type="range" class="adj-slider" min="-180" max="180" step="1" value="0" />
+                    <button id="textRotationValBtn" type="button" class="adj-val-btn" data-typo-reset="textRotation" title="누르면 0°로 되돌립니다">0°</button>
                   </div>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- 4. 저장될 이미지 크기 및 배경 카드 -->
-          <section class="ui-panel control-card">
-            <h2 class="card-title">출력 크기 및 배경</h2>
-
-            <div class="field-group">
-              <div class="row-between">
-                <label class="field-label">출력 이미지 크기 (px)</label>
-                <span class="field-hint">직접 입력 또는 프리셋</span>
+          <!-- 2. 클리핑 채우기 (기본 열림) -->
+          <section class="ui-panel acc-section" data-acc="fill">
+            <div class="acc-header" role="button" tabindex="0" aria-expanded="true">
+              <div class="acc-header-left">
+                <span class="acc-chevron" aria-hidden="true">
+                  <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
+                <h2 class="card-title">글자 채우기</h2>
               </div>
+              <div class="acc-header-right">
+                <span id="fillModeHint" class="acc-summary">이미지를 올려 글자에 채움</span>
+              </div>
+            </div>
 
-              <div class="dims-input-row">
-                <div class="dim-field">
-                  <span class="dim-prefix">W</span>
-                  <input id="canvasWidthInput" type="number" min="32" max="16384" value="1200" class="ui-input font-mono" title="가로 해상도 (px)" />
-                </div>
-                <span style="color: var(--text-faint); font-size: 12px; font-weight: 700">×</span>
-                <div class="dim-field">
-                  <span class="dim-prefix">H</span>
-                  <input id="canvasHeightInput" type="number" min="32" max="16384" value="720" class="ui-input font-mono" title="세로 해상도 (px)" />
-                </div>
-                <button id="lockCanvasRatioBtn" type="button" class="btn-mini" title="가로·세로 비율 잠금 전환" style="height: 28px; padding: 0 7px">
+            <div class="acc-body">
+              <div id="fillModeTabs" class="mode-tabs cols-3">
+                <button type="button" data-fill-mode="image" class="mode-tab-btn active">
                   <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    <rect width="18" height="18" x="3" y="3" rx="2" />
+                    <circle cx="9" cy="9" r="2" />
+                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
                   </svg>
+                  <span>이미지</span>
+                </button>
+                <button type="button" data-fill-mode="color" class="mode-tab-btn">
+                  <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                  </svg>
+                  <span>단색</span>
+                </button>
+                <button type="button" data-fill-mode="gradient" class="mode-tab-btn">
+                  <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="3" rx="2" />
+                    <path d="M3 21 21 3" />
+                  </svg>
+                  <span>그라데이션</span>
                 </button>
               </div>
 
-              <div id="canvasSizePresets" class="preset-wrap" style="margin-top: 2px">
-                <button type="button" data-size-preset="fit-text" class="preset-btn" title="현재 텍스트와 효과 크기에 여백을 더해 캔버스를 딱 맞게 조절합니다">텍스트 자동 맞춤</button>
-                <button type="button" data-size-preset="fit-image" class="preset-btn" id="fitCanvasToImgPresetBtn" disabled title="업로드된 이미지 원본 해상도로 캔버스 크기를 맞춥니다">업로드 이미지 크기</button>
-                <button type="button" data-size-preset="1200x720" class="preset-btn active font-mono">1200×720</button>
-                <button type="button" data-size-preset="1080x1080" class="preset-btn font-mono">1080×1080</button>
-                <button type="button" data-size-preset="1920x1080" class="preset-btn font-mono">1920×1080</button>
-                <button type="button" data-size-preset="1200x630" class="preset-btn font-mono">1200×630</button>
-              </div>
-            </div>
+              <!-- [탭 1] 이미지 클리핑 패널 -->
+              <div id="fillImagePanel" class="mode-subpanel">
+                <button id="addZoneBtn" type="button" class="add-dropzone">
+                  <div class="add-cta-pill">
+                    <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" x2="12" y1="3" y2="15" />
+                    </svg>
+                    <span>채울 이미지 올리기</span>
+                  </div>
+                  <p class="add-subtext">
+                    <strong>드래그 앤 드롭</strong> 또는 <kbd class="ui-kbd">Ctrl+V</kbd> 붙여넣기
+                  </p>
+                </button>
 
-            <!-- 배경 색상 -->
-            <div class="field-group">
-              <div class="row-between">
-                <label class="field-label">배경 색상</label>
-                <span id="jpgBgHint" class="field-hint-amber hidden">JPG는 투명 대신 흰색 채움</span>
+                <div id="noImageSampleRow" class="row-between">
+                  <span class="field-hint">이미지 없이 바로 테스트해 보시겠어요?</span>
+                  <button id="loadSampleImgBtn" type="button" class="btn-mini" title="샘플 이미지를 바로 불러와 글자에 채워봅니다">
+                    <span>샘플 이미지 올리기</span>
+                  </button>
+                </div>
+
+                <!-- 업로드된 이미지 정보 + 배치 + 보정 -->
+                <div id="uploadedImageCard" class="image-item hidden">
+                  <div class="image-item-main">
+                    <div id="imgThumbBox" class="thumb-box checker-light">
+                      <img id="imgThumbEl" src="" alt="" draggable="false" />
+                      <canvas id="imgThumbCanvas" class="hidden"></canvas>
+                    </div>
+                    <div class="item-body">
+                      <div class="item-top-row">
+                        <p id="imgNameLabel" class="item-name"></p>
+                        <div class="item-top-actions">
+                          <button id="replaceImgBtn" type="button" class="btn-icon-sm" title="다른 이미지로 교체"></button>
+                          <button id="removeImgBtn" type="button" class="btn-icon-sm danger" title="이미지 비우기 (단축키: Delete)"></button>
+                        </div>
+                      </div>
+                      <div class="item-bottom-row">
+                        <div class="item-meta">
+                          <span id="imgDimsLabel"></span>
+                          <span id="imgTransformTag" class="rot-tag hidden"></span>
+                          <span id="imgAdjustedBadge" class="adj-tag hidden">보정됨</span>
+                        </div>
+                        <div class="item-tools">
+                          <button id="imgFlipXBtn" type="button" class="btn-tool" title="이미지 좌우반전"></button>
+                          <button id="imgFlipYBtn" type="button" class="btn-tool" title="이미지 상하반전"></button>
+                          <button id="imgRotateBtn" type="button" class="btn-tool" title="이미지 90° 회전"></button>
+                          <button id="toggleAdjustPanelBtn" type="button" class="btn-tool active" title="이미지 색감·명도·대비·필터 보정 열기/닫기"></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 이미지 크기 / 텍스트 겹침 빠른 조절 -->
+                  <div style="border-top: 1px solid var(--panel-border); padding-top: 7px; display: flex; flex-direction: column; gap: 6px">
+                    <div class="row-between">
+                      <span class="field-label" style="font-size: 10.5px">이미지 크기 · 위치</span>
+                      <button id="lockImgRatioBtn" type="button" class="btn-mini active" title="크기 조절 시 이미지 원래 비율을 유지합니다">
+                        <span>비율 유지</span>
+                      </button>
+                    </div>
+
+                    <div class="grid-3">
+                      <button id="fitImgToTextBtn" type="button" class="seg-btn h-26" title="텍스트 영역에 이미지가 빈틈없이 맞도록 조절합니다">텍스트 맞춤</button>
+                      <button id="fitImgToCanvasBtn" type="button" class="seg-btn h-26" title="전체 화면에 이미지를 꽉 채웁니다">전체 채움</button>
+                      <button id="resetImgOriginalBtn" type="button" class="seg-btn h-26" title="이미지 원래 크기 그대로 중앙에 놓습니다">원본 크기</button>
+                    </div>
+
+                    <div class="adj-row wide-val">
+                      <span class="adj-label" id="imgScaleResetLabel" title="두 번 클릭하면 텍스트 맞춤 크기로 되돌립니다">크기 배율</span>
+                      <input id="imgScaleSlider" type="range" class="adj-slider" min="10" max="300" step="1" value="100" />
+                      <button id="imgScaleValBtn" type="button" class="adj-val-btn non-zero" title="누르면 100%로 맞춥니다">100%</button>
+                    </div>
+
+                    <!-- 이미지 위 색상 오버레이(틴트) -->
+                    <div class="adj-row wide-val">
+                      <span class="adj-label" id="imgOverlayResetLabel" title="두 번 클릭하면 색상 겹침을 0%로 끕니다">색상 겹침</span>
+                      <input id="imgOverlayAlphaSlider" type="range" class="adj-slider" min="0" max="100" step="1" value="0" />
+                      <div style="display:flex;align-items:center;justify-content:flex-end;gap:4px">
+                        <input id="imgOverlayColorPicker" type="color" value="#3b82f6" class="color-picker-input" style="width:20px;height:20px;padding:1px" title="이미지 위에 살짝 입힐 색상" />
+                        <span id="imgOverlayAlphaLabel" class="font-mono" style="font-size:10px;color:var(--text-muted);min-width:26px;text-align:right">0%</span>
+                      </div>
+                    </div>
+
+                    <!-- 이미지를 작게 줄여 텍스트 일부에 겹칠 때 나머지 글자 영역 처리 -->
+                    <div class="row-between" style="padding-top: 2px">
+                      <span class="adj-label" style="cursor: default" title="이미지가 닿지 않는 나머지 글자 부분을 투명하게 비울지 색으로 채울지 정합니다">이미지 밖 글자</span>
+                      <div style="display:flex;align-items:center;gap:5px">
+                        <button id="imgBaseFillToggleBtn" type="button" class="btn-mini" title="전환: 나머지 글자 투명하게 비움 / 지정 색상으로 채움">
+                          <span id="imgBaseFillText">투명 비움</span>
+                        </button>
+                        <input id="imgBaseColorPicker" type="color" value="#18181b" class="color-picker-input hidden" style="width:22px;height:22px;padding:1px" title="이미지가 닿지 않는 나머지 글자 색상" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 이미지 보정 패널 -->
+                  <div id="imageAdjustPanel" class="item-edit-panel">
+                    <div class="row-between">
+                      <span class="field-label" style="font-size: 10.5px; display: inline-flex; align-items: center; gap: 4px">
+                        <span id="adjHeaderIcon" style="display:inline-flex"></span>
+                        <span>이미지 보정</span>
+                      </span>
+                      <button id="resetAdjustBtn" type="button" class="btn-mini" disabled title="모든 이미지 보정·필터를 원래 상태로 되돌립니다">
+                        초기화
+                      </button>
+                    </div>
+
+                    <div id="filterToggleGrid" class="filter-toggle-grid">
+                      <button type="button" class="filter-pill-btn" data-filter-key="grayscale">흑백</button>
+                      <button type="button" class="filter-pill-btn" data-filter-key="sepia">세피아</button>
+                      <button type="button" class="filter-pill-btn" data-filter-key="invert">색상반전</button>
+                    </div>
+
+                    <div id="adjSlidersContainer" class="adj-sliders-list"></div>
+                  </div>
+                </div>
               </div>
 
-              <div id="bgModeGroup" class="grid-4">
-                <button type="button" data-bg="transparent" class="seg-btn h-26 active">
-                  <span class="swatch-dot checker-light" style="background-size: 8px 8px"></span>
-                  <span>투명</span>
-                </button>
-                <button type="button" data-bg="white" class="seg-btn h-26">
-                  <span class="swatch-dot" style="background-color: #ffffff"></span>
-                  <span>흰색</span>
-                </button>
-                <button type="button" data-bg="black" class="seg-btn h-26">
-                  <span class="swatch-dot" style="background-color: #000000; border-color: #52525b"></span>
-                  <span>검정</span>
-                </button>
-                <button type="button" data-bg="custom" class="seg-btn h-26">
-                  <span id="customBgSwatchDot" class="swatch-dot" style="background-color: #f4f4f5"></span>
-                  <span>직접</span>
-                </button>
+              <!-- [탭 2] 단색 클리핑 패널 -->
+              <div id="fillColorPanel" class="mode-subpanel hidden">
+                <div class="field-group">
+                  <label class="field-label">채울 색상 선택</label>
+                  <div class="custom-color-row">
+                    <input id="solidColorPicker" type="color" value="#2563eb" class="color-picker-input" />
+                    <input id="solidColorText" type="text" value="#2563EB" maxlength="7" class="ui-input font-mono" style="text-transform: uppercase" />
+                  </div>
+                </div>
+                <div class="field-group">
+                  <span class="field-hint">추천 색상</span>
+                  <div id="solidSwatchGrid" class="swatch-grid"></div>
+                </div>
               </div>
 
-              <div id="customBgColorRow" class="custom-color-row hidden">
-                <input id="customBgColorPicker" type="color" value="#f4f4f5" class="color-picker-input" />
-                <input id="customBgColorText" type="text" value="#F4F4F5" maxlength="7" class="ui-input font-mono" style="text-transform: uppercase" />
+              <!-- [탭 3] 그라데이션 클리핑 패널 -->
+              <div id="fillGradientPanel" class="mode-subpanel hidden">
+                <div class="row-between">
+                  <div id="gradTypeGroup" class="btn-group-inline">
+                    <button type="button" data-grad-type="linear" class="btn-inline-seg active">직선 방향</button>
+                    <button type="button" data-grad-type="radial" class="btn-inline-seg">원형 퍼짐</button>
+                  </div>
+                  <button id="swapGradColorsBtn" type="button" class="btn-mini" title="그라데이션 시작·끝 색상 순서 바꾸기">색상 반전</button>
+                </div>
+
+                <div class="grid-2-gap2">
+                  <div class="field-group">
+                    <label class="field-label">시작 색상</label>
+                    <div class="custom-color-row">
+                      <input id="gradColor1Picker" type="color" value="#6366f1" class="color-picker-input" />
+                      <input id="gradColor1Text" type="text" value="#6366F1" maxlength="7" class="ui-input font-mono" style="text-transform: uppercase" />
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label">끝 색상</label>
+                    <div class="custom-color-row">
+                      <input id="gradColor2Picker" type="color" value="#ec4899" class="color-picker-input" />
+                      <input id="gradColor2Text" type="text" value="#EC4899" maxlength="7" class="ui-input font-mono" style="text-transform: uppercase" />
+                    </div>
+                  </div>
+                </div>
+
+                <div id="gradAngleRow" class="adj-row">
+                  <span class="adj-label" id="gradAngleReset" title="두 번 클릭하면 135°로 되돌립니다">각도</span>
+                  <input id="gradAngleSlider" type="range" class="adj-slider" min="0" max="360" step="1" value="135" />
+                  <button id="gradAngleValBtn" type="button" class="adj-val-btn non-zero" title="누르면 135°로 되돌립니다">135°</button>
+                </div>
+
+                <div class="field-group">
+                  <span class="field-hint">추천 그라데이션</span>
+                  <div id="gradSwatchGrid" class="grad-swatch-grid"></div>
+                </div>
               </div>
             </div>
           </section>
 
-          <!-- 5. 내보내기 / 다운로드 카드 -->
-          <section class="ui-panel control-card">
-            <div class="field-group">
-              <div class="row-between">
-                <label class="field-label">저장 포맷</label>
+          <!-- 3. 반전 · 테두리 · 그림자 카드 (기본 열림) -->
+          <section class="ui-panel acc-section" data-acc="effects">
+            <div class="acc-header" role="button" tabindex="0" aria-expanded="true">
+              <div class="acc-header-left">
+                <span class="acc-chevron" aria-hidden="true">
+                  <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
+                <h2 class="card-title">반전 · 테두리 · 그림자</h2>
+              </div>
+              <div class="acc-header-right">
+                <span id="effectsAccSummary" class="acc-summary">기본 채우기</span>
+              </div>
+            </div>
+
+            <div class="acc-body">
+              <!-- 클리핑 반전 스위치 -->
+              <div class="field-group">
+                <div class="row-between">
+                  <label class="field-label">채우기 방향</label>
+                  <span id="invertClipHint" class="field-hint">글자 내부에 채움</span>
+                </div>
+                <div id="invertClipGroup" class="grid-2">
+                  <button type="button" data-invert-clip="0" class="seg-btn bold active" title="글자 모양 안쪽에 이미지나 색상을 채웁니다">
+                    글자 안쪽 채우기
+                  </button>
+                  <button type="button" data-invert-clip="1" class="seg-btn bold" title="반대로 이미지나 색상 판에서 글자 모양만 투명하게 뚫어냅니다">
+                    글자 모양 뚫기
+                  </button>
+                </div>
+              </div>
+
+              <!-- 글자 테두리 블록 -->
+              <div class="effect-block">
+                <div class="row-between">
+                  <div class="card-title-group">
+                    <span class="field-label">글자 테두리</span>
+                  </div>
+                  <button id="strokeToggleBtn" type="button" class="toggle-switch" role="switch" aria-checked="false" title="글자 테두리 켜기/끄기"></button>
+                </div>
+
+                <div id="strokeBody" class="field-group hidden" style="gap: 7px">
+                  <div class="field-group">
+                    <span class="field-hint">테두리 채움 방식</span>
+                    <div id="strokeModeGroup" class="grid-3">
+                      <button type="button" data-stroke-mode="color" class="seg-btn h-26 active" title="글자 안은 채우고 테두리는 지정한 단색으로 그립니다">
+                        단색 테두리
+                      </button>
+                      <button type="button" data-stroke-mode="clip-both" class="seg-btn h-26" title="글자와 테두리 영역까지 모두 합쳐서 이미지를 넓게 채웁니다">
+                        테두리까지 채움
+                      </button>
+                      <button type="button" data-stroke-mode="clip-only" class="seg-btn h-26" title="글자 속은 비우고 테두리 선에만 이미지를 채웁니다">
+                        테두리만 채움
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="adj-row">
+                    <span class="adj-label">두께</span>
+                    <input id="strokeWidthSlider" type="range" class="adj-slider" min="1" max="80" step="1" value="10" />
+                    <span id="strokeWidthLabel" class="font-mono" style="font-size:10px;text-align:right;color:var(--text-main)">10px</span>
+                  </div>
+
+                  <div class="row-between">
+                    <span class="field-hint">모서리 모양</span>
+                    <div id="strokeJoinGroup" class="btn-group-inline">
+                      <button type="button" data-join="round" class="btn-inline-seg active">둥글게</button>
+                      <button type="button" data-join="miter" class="btn-inline-seg">각지게</button>
+                      <button type="button" data-join="bevel" class="btn-inline-seg">깎임</button>
+                    </div>
+                  </div>
+
+                  <div id="strokeColorRow" class="custom-color-row">
+                    <input id="strokeColorPicker" type="color" value="#18181b" class="color-picker-input" />
+                    <input id="strokeColorText" type="text" value="#18181B" maxlength="7" class="ui-input font-mono" style="text-transform: uppercase" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- 그림자 블록 -->
+              <div class="effect-block">
+                <div class="row-between">
+                  <div class="card-title-group">
+                    <span class="field-label">그림자</span>
+                  </div>
+                  <button id="shadowToggleBtn" type="button" class="toggle-switch" role="switch" aria-checked="false" title="그림자 효과 켜기/끄기"></button>
+                </div>
+
+                <div id="shadowBody" class="field-group hidden" style="gap: 6px">
+                  <div class="row-between">
+                    <span class="field-hint">빠른 디자인</span>
+                    <div id="shadowPresetGroup" class="mini-actions">
+                      <button type="button" data-sh-preset="soft" class="preset-btn">부드럽게</button>
+                      <button type="button" data-sh-preset="hard" class="preset-btn">진한 입체</button>
+                      <button type="button" data-sh-preset="glow" class="preset-btn">빛번짐</button>
+                    </div>
+                  </div>
+
+                  <div class="custom-color-row">
+                    <input id="shadowColorPicker" type="color" value="#000000" class="color-picker-input" />
+                    <input id="shadowColorText" type="text" value="#000000" maxlength="7" class="ui-input font-mono" style="text-transform: uppercase" />
+                  </div>
+
+                  <div class="adj-sliders-list">
+                    <div class="adj-row">
+                      <span class="adj-label">진하기</span>
+                      <input id="shadowOpacitySlider" type="range" class="adj-slider" min="0" max="100" step="1" value="35" />
+                      <span id="shadowOpacityLabel" class="font-mono" style="font-size:10px;text-align:right">35%</span>
+                    </div>
+                    <div class="adj-row">
+                      <span class="adj-label" data-sh-reset="shadowBlur" title="두 번 클릭하면 0px로 되돌립니다">번짐</span>
+                      <input id="shadowBlurSlider" type="range" class="adj-slider" min="0" max="100" step="1" value="18" />
+                      <button id="shadowBlurValBtn" type="button" class="adj-val-btn non-zero" data-sh-reset="shadowBlur">18px</button>
+                    </div>
+                    <div class="adj-row">
+                      <span class="adj-label" data-sh-reset="shadowX" title="두 번 클릭하면 0px로 되돌립니다">가로 위치</span>
+                      <input id="shadowXSlider" type="range" class="adj-slider" min="-100" max="100" step="1" value="0" />
+                      <button id="shadowXValBtn" type="button" class="adj-val-btn" data-sh-reset="shadowX">0px</button>
+                    </div>
+                    <div class="adj-row">
+                      <span class="adj-label" data-sh-reset="shadowY" title="두 번 클릭하면 0px로 되돌립니다">세로 위치</span>
+                      <input id="shadowYSlider" type="range" class="adj-slider" min="-100" max="100" step="1" value="10" />
+                      <button id="shadowYValBtn" type="button" class="adj-val-btn non-zero" data-sh-reset="shadowY">10px</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. 이미지 크기 및 배경 카드 (기본 열림) -->
+          <section class="ui-panel acc-section" data-acc="size-bg">
+            <div class="acc-header" role="button" tabindex="0" aria-expanded="true">
+              <div class="acc-header-left">
+                <span class="acc-chevron" aria-hidden="true">
+                  <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
+                <h2 class="card-title">출력 크기 및 배경</h2>
+              </div>
+              <div class="acc-header-right">
+                <span id="sizeBgAccSummary" class="acc-summary">1200×720 · 투명</span>
+              </div>
+            </div>
+
+            <div class="acc-body">
+              <div class="field-group">
+                <div class="row-between">
+                  <label class="field-label">출력 이미지 크기 (px)</label>
+                  <span class="field-hint">직접 입력 또는 빠른 선택</span>
+                </div>
+
+                <div class="dims-input-row">
+                  <div class="dim-field">
+                    <span class="dim-prefix">가로</span>
+                    <input id="canvasWidthInput" type="number" min="32" max="16384" value="1200" class="ui-input font-mono" title="가로 크기 (px)" />
+                  </div>
+                  <span style="color: var(--text-faint); font-size: 12px; font-weight: 700">×</span>
+                  <div class="dim-field">
+                    <span class="dim-prefix">세로</span>
+                    <input id="canvasHeightInput" type="number" min="32" max="16384" value="720" class="ui-input font-mono" title="세로 크기 (px)" />
+                  </div>
+                  <button id="lockCanvasRatioBtn" type="button" class="btn-mini" title="가로·세로 비율 잠금 전환" style="height: 28px; padding: 0 7px">
+                    <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </button>
+                </div>
+
+                <div id="canvasSizePresets" class="preset-wrap" style="margin-top: 2px">
+                  <button type="button" data-size-preset="fit-text" class="preset-btn" title="현재 텍스트 크기에 여백을 더해 이미지 크기를 딱 맞게 조절합니다">글자 크기에 맞춤</button>
+                  <button type="button" data-size-preset="fit-image" class="preset-btn" id="fitCanvasToImgPresetBtn" disabled title="올린 이미지의 원래 크기로 맞춥니다">올린 이미지 크기</button>
+                  <button type="button" data-size-preset="1200x720" class="preset-btn active font-mono">1200×720</button>
+                  <button type="button" data-size-preset="1080x1080" class="preset-btn font-mono">1080×1080</button>
+                  <button type="button" data-size-preset="1920x1080" class="preset-btn font-mono">1920×1080</button>
+                  <button type="button" data-size-preset="1200x630" class="preset-btn font-mono">1200×630</button>
+                </div>
+              </div>
+
+              <!-- 배경 색상 -->
+              <div class="field-group">
+                <div class="row-between">
+                  <label class="field-label">배경 색상</label>
+                  <span id="jpgBgHint" class="field-hint-amber hidden">JPG는 투명 대신 흰색 채움</span>
+                </div>
+
+                <div id="bgModeGroup" class="grid-4">
+                  <button type="button" data-bg="transparent" class="seg-btn h-26 active">
+                    <span class="swatch-dot checker-light" style="background-size: 8px 8px"></span>
+                    <span>투명</span>
+                  </button>
+                  <button type="button" data-bg="white" class="seg-btn h-26">
+                    <span class="swatch-dot" style="background-color: #ffffff"></span>
+                    <span>흰색</span>
+                  </button>
+                  <button type="button" data-bg="black" class="seg-btn h-26">
+                    <span class="swatch-dot" style="background-color: #000000; border-color: #52525b"></span>
+                    <span>검정</span>
+                  </button>
+                  <button type="button" data-bg="custom" class="seg-btn h-26">
+                    <span id="customBgSwatchDot" class="swatch-dot" style="background-color: #f4f4f5"></span>
+                    <span>직접</span>
+                  </button>
+                </div>
+
+                <div id="customBgColorRow" class="custom-color-row hidden">
+                  <input id="customBgColorPicker" type="color" value="#f4f4f5" class="color-picker-input" />
+                  <input id="customBgColorText" type="text" value="#F4F4F5" maxlength="7" class="ui-input font-mono" style="text-transform: uppercase" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. 저장 포맷 (기본 열림) -->
+          <section class="ui-panel acc-section" data-acc="format">
+            <div class="acc-header" role="button" tabindex="0" aria-expanded="true">
+              <div class="acc-header-left">
+                <span class="acc-chevron" aria-hidden="true">
+                  <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
+                <h2 class="card-title">저장 포맷</h2>
+              </div>
+              <div class="acc-header-right">
                 <span id="formatQualityLabel" class="field-hint-emerald">무손실 · 투명 배경 지원</span>
               </div>
+            </div>
+
+            <div class="acc-body">
               <div id="formatGroup" class="grid-3">
                 <button type="button" data-format="png" class="seg-btn bold active">PNG (무손실)</button>
                 <button type="button" data-format="webp" class="seg-btn bold">WebP</button>
                 <button type="button" data-format="jpeg" class="seg-btn bold">JPG</button>
               </div>
             </div>
+          </section>
 
-            <div class="field-group">
-              <div class="row-between">
-                <label for="fileNameInput" class="field-label">파일 이름</label>
-                <span class="field-hint">비워두면 저장 시점 날짜시간 적용</span>
+          <!-- 6. 파일 이름 (기본 열림) -->
+          <section class="ui-panel acc-section" data-acc="filename">
+            <div class="acc-header" role="button" tabindex="0" aria-expanded="true">
+              <div class="acc-header-left">
+                <span class="acc-chevron" aria-hidden="true">
+                  <svg class="icon-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
+                <h2 class="card-title">파일 이름</h2>
               </div>
-              <div class="filename-row">
-                <input id="fileNameInput" type="text" placeholder="날짜시간 (YYMMDDhhmmss)" class="ui-input font-mono" />
-                <span id="fileExtLabel" class="ext-label">.png</span>
+              <div class="acc-header-right">
+                <span id="fileNameAccHint" class="acc-summary">자동 (날짜·시간)</span>
               </div>
             </div>
 
+            <div class="acc-body">
+              <div class="field-group">
+                <div class="filename-row">
+                  <input id="fileNameInput" type="text" placeholder="비워두면 현재 날짜·시간으로 저장" class="ui-input font-mono" />
+                  <span id="fileExtLabel" class="ext-label">.png</span>
+                </div>
+                <span class="field-hint">입력하지 않으면 저장할 때의 날짜·시간이 자동으로 붙습니다</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 고정 요약 및 저장/복사 액션 카드 -->
+          <section class="ui-panel control-card" style="gap: 8px">
             <div id="planSummaryBox" class="plan-summary">
               <div class="row-between">
                 <span id="summaryDimsText" class="plan-dims">1,200 × 720 px</span>
-                <span id="summaryQualityPill" class="quality-pill">고해상도 클리핑</span>
+                <span id="summaryQualityPill" class="quality-pill">고화질 클리핑</span>
               </div>
             </div>
 
@@ -5235,13 +5388,35 @@ SMILE ^^@</textarea>
 
           // 내보내기
           setGroupActive(el.formatGroup, 'data-format', state.exportFormat);
+          var fmtPrefix = state.exportFormat === 'jpeg' ? 'JPG' : state.exportFormat === 'webp' ? 'WebP' : 'PNG';
           el.formatQualityLabel.textContent =
-            state.exportFormat === 'png'
-              ? '무손실 · 투명 배경 지원'
+            fmtPrefix +
+            ' · ' +
+            (state.exportFormat === 'png'
+              ? '무손실 · 투명 지원'
               : state.exportFormat === 'webp'
                 ? '100% 최고 품질 · 투명 지원'
-                : '100% 최고 품질 (불투명)';
+                : '100% 최고 품질 (불투명)');
           el.fileExtLabel.textContent = '.' + (state.exportFormat === 'jpeg' ? 'jpg' : state.exportFormat);
+
+          var effSummaryEl = document.getElementById('effectsAccSummary');
+          if (effSummaryEl) {
+            var effParts = [];
+            if (state.invertClip) effParts.push('모양 뚫기');
+            if (state.strokeEnabled) effParts.push('테두리');
+            if (state.shadowEnabled) effParts.push('그림자');
+            effSummaryEl.textContent = effParts.length > 0 ? effParts.join(' · ') : '기본 채우기';
+          }
+          var sizeBgSummaryEl = document.getElementById('sizeBgAccSummary');
+          if (sizeBgSummaryEl) {
+            var bgName = state.bgMode === 'white' ? '흰색' : state.bgMode === 'black' ? '검정' : state.bgMode === 'custom' ? state.customBgColor : '투명';
+            sizeBgSummaryEl.textContent = state.canvasWidth + '×' + state.canvasHeight + ' · ' + bgName;
+          }
+          var fnHintEl = document.getElementById('fileNameAccHint');
+          if (fnHintEl) {
+            var fnTrim = state.fileName.trim();
+            fnHintEl.textContent = fnTrim ? fnTrim + '.' + (state.exportFormat === 'jpeg' ? 'jpg' : state.exportFormat) : '자동 (날짜·시간)';
+          }
 
           var dimsText = state.canvasWidth.toLocaleString() + ' × ' + state.canvasHeight.toLocaleString() + ' px';
           el.summaryDimsText.textContent = dimsText;
@@ -7021,6 +7196,11 @@ SMILE ^^@</textarea>
 
         el.fileNameInput.addEventListener('input', function (e) {
           state.fileName = e.target.value;
+          var fnHintEl = document.getElementById('fileNameAccHint');
+          if (fnHintEl) {
+            var fnTrim = state.fileName.trim();
+            fnHintEl.textContent = fnTrim ? fnTrim + '.' + (state.exportFormat === 'jpeg' ? 'jpg' : state.exportFormat) : '자동 (날짜·시간)';
+          }
         });
 
         el.downloadBtn.addEventListener('click', function () {
@@ -7507,11 +7687,21 @@ SMILE ^^@</textarea>
             e.preventDefault();
             return;
           }
-          if (!hasUnsavedWork()) return;
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
 
+          var rawHref = navLink.getAttribute('href');
+          var targetHref = window.location.protocol === 'file:' && rawHref && !/\.html?($|[?#])/i.test(rawHref) ? rawHref + '.html' : rawHref;
+
+          if (!hasUnsavedWork()) {
+            if (targetHref !== rawHref) {
+              e.preventDefault();
+              window.location.href = targetHref;
+            }
+            return;
+          }
+
           e.preventDefault();
-          openNavConfirmModal(navLink.getAttribute('href'));
+          openNavConfirmModal(targetHref);
         });
 
         el.navCancelBtn.addEventListener('click', closeNavConfirmModal);
@@ -7561,6 +7751,33 @@ SMILE ^^@</textarea>
           }
           knownImagePool = [];
         });
+
+        // 좌측 메뉴 아코디언 토글 이벤트
+        var controlsAsideEl = document.getElementById('controlsAside');
+        if (controlsAsideEl) {
+          controlsAsideEl.addEventListener('click', function (e) {
+            var hdr = e.target && e.target.closest ? e.target.closest('.acc-header') : null;
+            if (!hdr) return;
+            if (e.target.closest('.mini-actions')) return;
+            var sec = hdr.closest('.acc-section');
+            if (!sec) return;
+            var willCollapse = !sec.classList.contains('is-collapsed');
+            sec.classList.toggle('is-collapsed', willCollapse);
+            hdr.setAttribute('aria-expanded', willCollapse ? 'false' : 'true');
+          });
+
+          controlsAsideEl.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            var hdr = e.target;
+            if (!hdr || !hdr.classList || !hdr.classList.contains('acc-header')) return;
+            e.preventDefault();
+            var sec = hdr.closest('.acc-section');
+            if (!sec) return;
+            var willCollapse = !sec.classList.contains('is-collapsed');
+            sec.classList.toggle('is-collapsed', willCollapse);
+            hdr.setAttribute('aria-expanded', willCollapse ? 'false' : 'true');
+          });
+        }
 
         buildStaticSwatchesAndSliders();
         renderFontGrid();
